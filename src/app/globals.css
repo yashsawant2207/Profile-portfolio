@@ -1,0 +1,87 @@
+@import "tailwindcss";
+@config "../../tailwind.config.ts";
+
+:root {
+  --bg-obsidian: #0B0B0C;
+  --bg-midnight: #081426;
+  --surface-archival: #F4F3EF;
+  --surface-card: #F6F5F0;
+
+  --ink-primary: #F2F0EB;
+  --ink-secondary: #8C8A84;
+  --ink-dark: #0B0B0C;
+  --ink-dark-muted: #52504B;
+
+  --border-hairline: rgba(242, 240, 235, 0.12);
+  --border-hairline-strong: rgba(242, 240, 235, 0.24);
+  --border-dark-hairline: rgba(11, 11, 12, 0.14);
+  --accent-signal: #D95D39;
+}
+
+@layer base {
+  html {
+    background-color: #0B0B0C;
+    color: #F2F0EB;
+    scroll-behavior: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: #0B0B0C;
+    color: #F2F0EB;
+    font-family: var(--font-sans), system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: #D95D39;
+    color: #F2F0EB;
+  }
+}
+
+.hairline-t {
+  border-top: 1px solid var(--border-hairline);
+}
+
+.hairline-b {
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.hairline-y {
+  border-top: 1px solid var(--border-hairline);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.hairline-box {
+  border: 1px solid var(--border-hairline);
+}
+
+/* Custom minimal scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0B0B0C;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(242, 240, 235, 0.18);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #D95D39;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
