@@ -27,7 +27,7 @@ const DAMPING = 0.92;
 
 export function ContactParticles({ containerRef }: ContactParticlesProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const { reducedMotion } = usePortfolio();
+  const { theme, reducedMotion } = usePortfolio();
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -84,11 +84,13 @@ export function ContactParticles({ containerRef }: ContactParticlesProps) {
       seedParticles(width, height);
     };
 
+    const particleRgb = theme === 'light' ? '18, 18, 20' : '242, 240, 235';
+
     const drawStatic = () => {
       ctx.clearRect(0, 0, width, height);
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
-        ctx.fillStyle = `rgba(242, 240, 235, ${p.alpha})`;
+        ctx.fillStyle = `rgba(${particleRgb}, ${p.alpha})`;
         ctx.fillRect(p.homeX, p.homeY, p.size, p.size);
       }
     };
@@ -130,7 +132,7 @@ export function ContactParticles({ containerRef }: ContactParticlesProps) {
         p.x += p.vx;
         p.y += p.vy;
 
-        ctx.fillStyle = `rgba(242, 240, 235, ${p.alpha})`;
+        ctx.fillStyle = `rgba(${particleRgb}, ${p.alpha})`;
         ctx.fillRect(p.x, p.y, p.size, p.size);
       }
 
@@ -193,7 +195,7 @@ export function ContactParticles({ containerRef }: ContactParticlesProps) {
       container.removeEventListener('pointermove', onPointerMove);
       container.removeEventListener('pointerleave', onPointerLeave);
     };
-  }, [containerRef, reducedMotion]);
+  }, [containerRef, reducedMotion, theme]);
 
   return (
     <canvas

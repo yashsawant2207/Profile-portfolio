@@ -14,6 +14,7 @@ export const NAME_LIQUID_FRAGMENT = /* glsl */ `
   uniform vec4 uTrail[16]; // xy = uv, z = radius, w = strength (0..1)
   uniform vec2 uAspect;    // (width / height, 1.0)
   uniform float uTime;
+  uniform float uIsLight;
 
   varying vec2 vUv;
 
@@ -109,7 +110,11 @@ export const NAME_LIQUID_FRAGMENT = /* glsl */ `
     vec4 outColor = mix(baseSample, revealSample, mask);
 
     // Subtle specular liquid-crystal meniscus catchlight along the transition edge
-    vec3 rimHighlight = vec3(0.955, 0.945, 0.915);
+    vec3 rimHighlight = mix(
+      vec3(0.955, 0.945, 0.915),
+      vec3(0.851, 0.365, 0.224),
+      uIsLight * 0.65
+    );
     outColor.rgb = mix(outColor.rgb, rimHighlight, edgeBand * 0.22 * outColor.a);
 
     if (outColor.a < 0.01) discard;

@@ -14,7 +14,7 @@ export function HeroSection() {
   const nameBoxRef = useRef<HTMLDivElement>(null);
   const nameRef = useRef<HTMLHeadingElement>(null);
 
-  const { reducedMotion, setViewVisible } = usePortfolio();
+  const { theme, reducedMotion, setViewVisible } = usePortfolio();
   const [isVisible, setIsVisible] = useState(true);
   const [nameTexturesReady, setNameTexturesReady] = useState(false);
 
@@ -60,6 +60,7 @@ export function HeroSection() {
           trackRef={bgTrackRef}
           reducedMotion={reducedMotion}
           isVisible={isVisible}
+          theme={theme}
         />
       </View>
 
@@ -95,6 +96,7 @@ export function HeroSection() {
                 nameRef={nameRef}
                 reducedMotion={reducedMotion}
                 isVisible={isVisible}
+                theme={theme}
                 onTexturesReady={handleTexturesReady}
               />
             </View>
@@ -128,7 +130,7 @@ export function HeroSection() {
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <CurtainLink
               href="/work"
-              className="px-5 py-2.5 bg-ink-primary text-obsidian font-sans font-medium text-[13px] hover:bg-signal hover:text-ink-primary transition-colors"
+              className="px-5 py-2.5 bg-ink-primary text-obsidian font-sans font-medium text-[13px] hover:bg-signal hover:text-[#F2F0EB] transition-colors"
             >
               View selected work
             </CurtainLink>

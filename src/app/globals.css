@@ -6,6 +6,7 @@
   --bg-midnight: #081426;
   --surface-archival: #F4F3EF;
   --surface-card: #F6F5F0;
+  --surface-elevated: #111113;
 
   --ink-primary: #F2F0EB;
   --ink-secondary: #8C8A84;
@@ -16,27 +17,51 @@
   --border-hairline-strong: rgba(242, 240, 235, 0.24);
   --border-dark-hairline: rgba(11, 11, 12, 0.14);
   --accent-signal: #D95D39;
+  --scrollbar-thumb: rgba(242, 240, 235, 0.18);
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  --bg-obsidian: #F4F3EF;
+  --bg-midnight: #EAE7DF;
+  --surface-archival: #EAE7DF;
+  --surface-card: #FAF9F6;
+  --surface-elevated: #E5E2D9;
+
+  --ink-primary: #121214;
+  --ink-secondary: #5C5952;
+  --ink-dark: #121214;
+  --ink-dark-muted: #5C5952;
+
+  --border-hairline: rgba(18, 18, 20, 0.12);
+  --border-hairline-strong: rgba(18, 18, 20, 0.24);
+  --border-dark-hairline: rgba(18, 18, 20, 0.14);
+  --accent-signal: #D95D39;
+  --scrollbar-thumb: rgba(18, 18, 20, 0.2);
+  color-scheme: light;
 }
 
 @layer base {
   html {
-    background-color: #0B0B0C;
-    color: #F2F0EB;
+    background-color: var(--bg-obsidian);
+    color: var(--ink-primary);
     scroll-behavior: auto;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+    transition: background-color 220ms ease, color 220ms ease;
   }
 
   body {
-    background-color: #0B0B0C;
-    color: #F2F0EB;
+    background-color: var(--bg-obsidian);
+    color: var(--ink-primary);
     font-family: var(--font-sans), system-ui, sans-serif;
     overflow-x: hidden;
+    transition: background-color 220ms ease, color 220ms ease;
   }
 
   ::selection {
-    background-color: #D95D39;
+    background-color: var(--accent-signal);
     color: #F2F0EB;
   }
 }
@@ -64,15 +89,15 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #0B0B0C;
+  background: var(--bg-obsidian);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(242, 240, 235, 0.18);
+  background: var(--scrollbar-thumb);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #D95D39;
+  background: var(--accent-signal);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { CAPABILITIES_DATA, EDUCATION_DATA } from '@/data/portfolio';
-import { usePortfolio } from '@/context/PortfolioContext';
+import { usePortfolio, type ThemeMode } from '@/context/PortfolioContext';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -35,9 +35,11 @@ const SKILL_RELATIONS: Record<string, string> = {
 function TopographicSignalCanvas({
   sectionRef,
   reducedMotion,
+  theme,
 }: {
   sectionRef: React.RefObject<HTMLElement | null>;
   reducedMotion: boolean;
+  theme: ThemeMode;
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -69,7 +71,7 @@ function TopographicSignalCanvas({
 
     const drawFrame = (t: number) => {
       ctx.clearRect(0, 0, width, height);
-      ctx.strokeStyle = '#F2F0EB';
+      ctx.strokeStyle = theme === 'light' ? '#121214' : '#F2F0EB';
       ctx.lineWidth = 1;
 
       const bands = 14;
@@ -130,7 +132,7 @@ function TopographicSignalCanvas({
       ro.disconnect();
       io.disconnect();
     };
-  }, [reducedMotion, sectionRef]);
+  }, [reducedMotion, sectionRef, theme]);
 
   return (
     <div
@@ -144,7 +146,7 @@ function TopographicSignalCanvas({
 
 export function EducationCapabilitiesSection() {
   const sectionRef = useRef<HTMLElement>(null);
-  const { reducedMotion } = usePortfolio();
+  const { theme, reducedMotion } = usePortfolio();
   const [hoveredSkill, setHoveredSkill] = useState<string | null>(null);
 
   useEffect(() => {
@@ -183,6 +185,7 @@ export function EducationCapabilitiesSection() {
       <TopographicSignalCanvas
         sectionRef={sectionRef}
         reducedMotion={reducedMotion}
+        theme={theme}
       />
 
       <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">

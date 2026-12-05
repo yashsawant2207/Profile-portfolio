@@ -59,7 +59,7 @@ function renderFormattedSummary(summary: string) {
 
 export function ExperienceSection({ experiences }: ExperienceSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
-  const { reducedMotion } = usePortfolio();
+  const { theme, reducedMotion } = usePortfolio();
 
   useEffect(() => {
     if (reducedMotion || !sectionRef.current) return;
@@ -160,7 +160,9 @@ export function ExperienceSection({ experiences }: ExperienceSectionProps) {
                       className="pointer-events-none absolute inset-0"
                       style={{
                         background:
-                          'radial-gradient(ellipse 82% 82% at 50% 50%, transparent 40%, rgba(11, 11, 12, 0.94) 100%), linear-gradient(to bottom, rgba(11, 11, 12, 0.72) 0%, transparent 18%, transparent 82%, rgba(11, 11, 12, 0.78) 100%)',
+                          theme === 'light'
+                            ? 'radial-gradient(ellipse 84% 84% at 50% 50%, transparent 48%, rgba(244, 243, 239, 0.88) 100%), linear-gradient(to bottom, rgba(244, 243, 239, 0.62) 0%, transparent 18%, transparent 82%, rgba(244, 243, 239, 0.68) 100%)'
+                            : 'radial-gradient(ellipse 82% 82% at 50% 50%, transparent 40%, rgba(11, 11, 12, 0.94) 100%), linear-gradient(to bottom, rgba(11, 11, 12, 0.72) 0%, transparent 18%, transparent 82%, rgba(11, 11, 12, 0.78) 100%)',
                       }}
                     />
                   </div>

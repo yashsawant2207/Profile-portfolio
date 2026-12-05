@@ -396,7 +396,7 @@ export function ContactSection() {
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="w-full rounded-full px-6 py-3.5 bg-midnight text-ink-primary font-sans font-medium text-sm hover:bg-signal transition-colors disabled:opacity-50"
+                      className="w-full rounded-full px-6 py-3.5 bg-[#081426] text-[#F2F0EB] font-sans font-medium text-sm hover:bg-signal transition-colors disabled:opacity-50"
                     >
                       {submitting ? 'Sending...' : 'Send message'}
                     </button>

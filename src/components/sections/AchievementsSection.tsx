@@ -84,7 +84,7 @@ export function AchievementsSection() {
           <div className="lg:col-span-6 space-y-12">
             {/* 01 — TEDx Presenter (Portrait stage photo framed cleanly) */}
             <article className="group" data-ach-reveal>
-              <div className="relative aspect-[4/5] sm:aspect-[5/6] w-full overflow-hidden border border-hairline bg-[#111113]">
+              <div className="relative aspect-[4/5] sm:aspect-[5/6] w-full overflow-hidden border border-hairline bg-elevated">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/achievements/tedx-stage.jpg"
@@ -114,7 +114,7 @@ export function AchievementsSection() {
 
             {/* 04 — Community Service (Real Rotary beach cleanup photo) */}
             <article className="lg:w-[90%] group" data-ach-reveal>
-              <div className="relative aspect-[4/3] w-full overflow-hidden border border-hairline bg-[#111113]">
+              <div className="relative aspect-[4/3] w-full overflow-hidden border border-hairline bg-elevated">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/achievements/community-service.jpg"
@@ -147,7 +147,7 @@ export function AchievementsSection() {
           <div className="lg:col-span-6 space-y-12">
             {/* 02 — Hackathons (Cognitive Clash, CESA) */}
             <article className="lg:w-[86%] group" data-ach-reveal>
-              <div className="relative aspect-[4/3] w-full overflow-hidden border border-hairline bg-[#111113]">
+              <div className="relative aspect-[4/3] w-full overflow-hidden border border-hairline bg-elevated">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/achievements/cognitive-clash.jpg"
@@ -176,7 +176,7 @@ export function AchievementsSection() {
 
             {/* 03 — IEEE Student Branch (Real IEEE Certificate of Recognition) */}
             <article className="lg:w-[86%] lg:ml-auto group" data-ach-reveal>
-              <div className="relative aspect-[3/2] w-full overflow-hidden border border-hairline bg-[#111113]">
+              <div className="relative aspect-[3/2] w-full overflow-hidden border border-hairline bg-elevated">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/achievements/ieee-branch.jpg"
@@ -206,7 +206,7 @@ export function AchievementsSection() {
 
             {/* 05 — Music & Art (Real Harmonium performance photo) */}
             <article className="lg:w-[86%] group" data-ach-reveal>
-              <div className="relative aspect-[4/3] w-full overflow-hidden border border-hairline bg-[#111113]">
+              <div className="relative aspect-[4/3] w-full overflow-hidden border border-hairline bg-elevated">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/achievements/music-art.jpg"

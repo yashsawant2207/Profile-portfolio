@@ -114,6 +114,8 @@ export const DISINTEGRATE_VERTEX = /* glsl */ `
 export const DISINTEGRATE_FRAGMENT = /* glsl */ `
   precision highp float;
 
+  uniform float uIsLight;
+
   varying float vAlpha;
   varying float vAccent;
 
@@ -121,8 +123,10 @@ export const DISINTEGRATE_FRAGMENT = /* glsl */ `
     vec2 centered = gl_PointCoord - vec2(0.5);
     if (dot(centered, centered) > 0.25) discard;
 
-    vec3 archival = vec3(0.949, 0.941, 0.922);   // #F2F0EB
-    vec3 terracotta = vec3(0.851, 0.365, 0.224); // #D95D39
+    vec3 inkDark = vec3(0.949, 0.941, 0.922);     // #F2F0EB
+    vec3 inkLight = vec3(0.0706, 0.0706, 0.0784); // #121214
+    vec3 archival = mix(inkDark, inkLight, uIsLight);
+    vec3 terracotta = vec3(0.851, 0.365, 0.224);  // #D95D39
     vec3 color = mix(archival, terracotta, vAccent);
 
     gl_FragColor = vec4(color, vAlpha * 0.85);

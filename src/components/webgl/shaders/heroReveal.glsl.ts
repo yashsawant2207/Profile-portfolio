@@ -16,6 +16,7 @@ export const HERO_REVEAL_FRAGMENT = /* glsl */ `
   uniform float uTime;
   uniform vec2 uResolution;
   uniform float uReducedMotion;
+  uniform float uIsLight;
 
   varying vec2 vUv;
 
@@ -93,20 +94,27 @@ export const HERO_REVEAL_FRAGMENT = /* glsl */ `
 
     float reveal = clamp(rightBias + density * 0.85 + speed * 0.45 + cursorCore * 0.72, 0.0, 1.0);
 
-    vec3 obsidian = vec3(0.0431, 0.0431, 0.0471);   // #0B0B0C
-    vec3 archivalInk = vec3(0.949, 0.941, 0.922);   // #F2F0EB
-    vec3 terracotta = vec3(0.851, 0.365, 0.224);    // #D95D39
+    vec3 bgDark = vec3(0.0431, 0.0431, 0.0471);    // #0B0B0C
+    vec3 bgLight = vec3(0.9569, 0.9529, 0.9373);  // #F4F3EF
+    vec3 bgColor = mix(bgDark, bgLight, uIsLight);
 
-    vec3 color = obsidian;
+    vec3 inkDark = vec3(0.949, 0.941, 0.922);     // #F2F0EB
+    vec3 inkLight = vec3(0.0706, 0.0706, 0.0784); // #121214
+    vec3 archivalInk = mix(inkDark, inkLight, uIsLight);
+
+    vec3 terracotta = vec3(0.851, 0.365, 0.224);  // #D95D39
+
+    vec3 color = bgColor;
     float rippleShade = clamp(speed * 0.3 + density * 0.05 + cursorCore * 0.06, 0.0, 0.14);
-    color += vec3(rippleShade * 0.22);
+    color += mix(vec3(rippleShade * 0.22), vec3(-rippleShade * 0.12), uIsLight);
 
-    color = mix(color, archivalInk, contourLine * reveal * 0.28);
-    color = mix(color, archivalInk, wavePrimary * reveal * 0.34);
-    color = mix(color, archivalInk, waveSecondary * clamp(density * 0.85 + cursorCore * 0.65 + rightBias * 0.6, 0.0, 1.0) * 0.22);
+    float lineStrength = mix(1.0, 0.72, uIsLight);
+    color = mix(color, archivalInk, contourLine * reveal * 0.28 * lineStrength);
+    color = mix(color, archivalInk, wavePrimary * reveal * 0.34 * lineStrength);
+    color = mix(color, archivalInk, waveSecondary * clamp(density * 0.85 + cursorCore * 0.65 + rightBias * 0.6, 0.0, 1.0) * 0.22 * lineStrength);
 
     float ridgeAccent = contourLine * smoothstep(0.35, 0.95, speed + density * 0.45 + cursorCore * 0.55);
-    color = mix(color, terracotta, ridgeAccent * 0.45);
+    color = mix(color, terracotta, ridgeAccent * mix(0.45, 0.62, uIsLight));
 
     float grain = (hash21(vUv * uResolution + fract(uTime * 17.0)) - 0.5) * 0.015;
     color += grain;

@@ -38,7 +38,7 @@ function MagneticExploreButton({
       style={{
         transform: `translate3d(${offset.x.toFixed(1)}px, ${offset.y.toFixed(1)}px, 0)`,
       }}
-      className="px-5 py-3 rounded bg-archival text-obsidian font-sans font-medium text-[13px] tracking-wide hover:bg-signal hover:text-ink-primary transition-[background-color,color,transform] duration-200 ease-out whitespace-nowrap"
+      className="px-5 py-3 rounded bg-ink-primary text-obsidian font-sans font-medium text-[13px] tracking-wide hover:bg-signal hover:text-[#F2F0EB] transition-[background-color,color,transform] duration-200 ease-out whitespace-nowrap"
     >
       Explore Project ↗
     </button>
@@ -57,6 +57,7 @@ export function SelectedWorkSection({ projects }: SelectedWorkSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const {
+    theme,
     activeProject,
     openProject,
     reducedMotion,
@@ -141,7 +142,9 @@ export function SelectedWorkSection({ projects }: SelectedWorkSectionProps) {
         className="absolute inset-0 z-0 pointer-events-none"
         style={{
           background:
-            'radial-gradient(ellipse 52% 42% at 50% 0%, rgba(242, 232, 214, 0.11), transparent 72%)',
+            theme === 'light'
+              ? 'radial-gradient(ellipse 52% 42% at 50% 0%, rgba(217, 93, 57, 0.08), transparent 72%)'
+              : 'radial-gradient(ellipse 52% 42% at 50% 0%, rgba(242, 232, 214, 0.11), transparent 72%)',
         }}
       />
 

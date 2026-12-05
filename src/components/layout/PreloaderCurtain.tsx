@@ -271,7 +271,7 @@ export function PreloaderCurtain() {
         <path
           ref={pathRef}
           d={buildCurtainPath(mode === 'preloader' ? 1000 : 0, 0)}
-          fill="#0B0B0C"
+          fill="var(--bg-obsidian)"
         />
       </svg>
 

@@ -8,11 +8,14 @@ import {
   NAME_LIQUID_VERTEX,
 } from './shaders/nameLiquidCrystal.glsl';
 
+import type { ThemeMode } from '@/context/PortfolioContext';
+
 interface NameLiquidCrystalSceneProps {
   containerRef: React.RefObject<HTMLDivElement | null>;
   nameRef: React.RefObject<HTMLHeadingElement | null>;
   reducedMotion: boolean;
   isVisible: boolean;
+  theme: ThemeMode;
   onTexturesReady?: () => void;
 }
 
@@ -28,13 +31,14 @@ interface TrailNode {
 function drawTopographicAudioPattern(
   ctx: CanvasRenderingContext2D,
   w: number,
-  h: number
+  h: number,
+  isLight: boolean
 ) {
-  // Subtle dark obsidian backing inside the revealed letterforms
-  ctx.fillStyle = '#121215';
+  // Subtle contrasting backing inside the revealed letterforms
+  ctx.fillStyle = isLight ? '#FAF9F6' : '#121215';
   ctx.fillRect(0, 0, w, h);
 
-  // Fine silver & terracotta topographic contours
+  // Fine ink & terracotta topographic contours
   for (let row = 0; row < 22; row++) {
     ctx.beginPath();
     const baseY = (row / 21) * h;
@@ -49,8 +53,12 @@ function drawTopographicAudioPattern(
     }
     ctx.strokeStyle =
       row % 4 === 1
-        ? 'rgba(217, 93, 57, 0.72)'
-        : 'rgba(204, 202, 196, 0.34)';
+        ? isLight
+          ? 'rgba(217, 93, 57, 0.82)'
+          : 'rgba(217, 93, 57, 0.72)'
+        : isLight
+          ? 'rgba(18, 18, 20, 0.3)'
+          : 'rgba(204, 202, 196, 0.34)';
     ctx.lineWidth = row % 4 === 1 ? 1.5 : 1.0;
     ctx.stroke();
   }
@@ -64,8 +72,12 @@ function drawTopographicAudioPattern(
       Math.sin(nx * Math.PI);
     ctx.fillStyle =
       x % 15 === 0
-        ? 'rgba(217, 93, 57, 0.88)'
-        : 'rgba(242, 240, 235, 0.52)';
+        ? isLight
+          ? 'rgba(217, 93, 57, 0.92)'
+          : 'rgba(217, 93, 57, 0.88)'
+        : isLight
+          ? 'rgba(18, 18, 20, 0.45)'
+          : 'rgba(242, 240, 235, 0.52)';
     ctx.fillRect(x, midY - amp, 2, amp * 2);
   }
 }
@@ -75,6 +87,7 @@ export function NameLiquidCrystalScene({
   nameRef,
   reducedMotion,
   isVisible,
+  theme,
   onTexturesReady,
 }: NameLiquidCrystalSceneProps) {
   const boxAspectRef = useRef(2.5);
@@ -122,6 +135,7 @@ export function NameLiquidCrystalScene({
         uTrail: { value: trailUniform },
         uAspect: { value: new THREE.Vector2(2.5, 1.0) },
         uTime: { value: 0 },
+        uIsLight: { value: theme === 'light' ? 1 : 0 },
       },
       transparent: true,
       depthTest: false,
@@ -212,20 +226,22 @@ export function NameLiquidCrystalScene({
         lines.push({ text: 'SAWANT', x: 0, y: fontSize * 1.73 });
       }
 
-      // 1. Base Layer: Solid crisp #F2F0EB typography on transparent background
-      baseCtx.fillStyle = '#F2F0EB';
+      const isLight = theme === 'light';
+
+      // 1. Base Layer: Solid crisp typography matching active theme ink
+      baseCtx.fillStyle = isLight ? '#121214' : '#F2F0EB';
       for (const line of lines) {
         baseCtx.fillText(line.text, line.x, line.y);
       }
 
-      // 2. Reveal Layer: Hollow wireframe YASH SAWANT filled with fine terracotta & silver topographic/audio-waveform lines
+      // 2. Reveal Layer: Hollow wireframe YASH SAWANT filled with fine terracotta & ink topographic/audio-waveform lines
       revCtx.save();
       revCtx.fillStyle = '#FFFFFF';
       for (const line of lines) {
         revCtx.fillText(line.text, line.x, line.y);
       }
       revCtx.globalCompositeOperation = 'source-in';
-      drawTopographicAudioPattern(revCtx, cssW, cssH);
+      drawTopographicAudioPattern(revCtx, cssW, cssH, isLight);
       revCtx.restore();
 
       // Add crisp hollow terracotta/off-white outline stroke around letterforms on reveal layer
@@ -275,7 +291,7 @@ export function NameLiquidCrystalScene({
       cancelled = true;
       ro.disconnect();
     };
-  }, [containerRef, material, nameRef, onTexturesReady]);
+  }, [containerRef, material, nameRef, onTexturesReady, theme]);
 
   // Track cursor coordinates relative to the title container
   useEffect(() => {
@@ -315,6 +331,7 @@ export function NameLiquidCrystalScene({
 
     material.uniforms.uTime.value = state.clock.elapsedTime;
     material.uniforms.uAspect.value.set(boxAspectRef.current, 1.0);
+    material.uniforms.uIsLight.value = theme === 'light' ? 1.0 : 0.0;
 
     if (!isVisible || reducedMotion) return;
 

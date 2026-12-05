@@ -3,7 +3,7 @@
 import React, { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { useFrame, useThree } from '@react-three/fiber';
-import type { DisintegrationRequest } from '@/context/PortfolioContext';
+import { usePortfolio, type DisintegrationRequest } from '@/context/PortfolioContext';
 import {
   DISINTEGRATE_FRAGMENT,
   DISINTEGRATE_VERTEX,
@@ -22,6 +22,7 @@ export function DisintegrationScene({
   request,
   onComplete,
 }: DisintegrationSceneProps) {
+  const { theme } = usePortfolio();
   const { viewport, size, gl } = useThree();
   const progressRef = useRef(0);
   const completedRef = useRef(false);
@@ -80,6 +81,7 @@ export function DisintegrationScene({
         uProgress: { value: 0 },
         uPixelRatio: { value: Math.min(gl.getPixelRatio(), 2) },
         uTime: { value: 0 },
+        uIsLight: { value: 0 },
       },
       transparent: true,
       depthWrite: false,
@@ -103,6 +105,7 @@ export function DisintegrationScene({
     progressRef.current = Math.min(1, progressRef.current + Math.min(delta, 0.05) / 0.68);
     material.uniforms.uProgress.value = progressRef.current;
     material.uniforms.uTime.value = state.clock.elapsedTime;
+    material.uniforms.uIsLight.value = theme === 'light' ? 1 : 0;
 
     if (progressRef.current >= 1) {
       completedRef.current = true;

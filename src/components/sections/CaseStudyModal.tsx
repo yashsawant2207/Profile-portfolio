@@ -249,7 +249,7 @@ export function CaseStudyModal() {
 
             <div className="space-y-3">
               <div
-                className={`relative w-full border border-hairline overflow-hidden bg-[#0F0F11] ${
+                className={`relative w-full border border-hairline overflow-hidden bg-elevated ${
                   isGallery ? 'aspect-[16/10]' : 'aspect-square'
                 }`}
               >
@@ -295,7 +295,7 @@ export function CaseStudyModal() {
                         onClick={() => setSlideIndex(idx)}
                         aria-label={`View ${slide.caption}`}
                         aria-pressed={selected}
-                        className={`relative aspect-[16/10] sm:flex-1 overflow-hidden border transition-colors bg-[#0F0F11] ${
+                        className={`relative aspect-[16/10] sm:flex-1 overflow-hidden border transition-colors bg-elevated ${
                           selected
                             ? 'border-signal'
                             : 'border-hairline opacity-60 hover:opacity-100'

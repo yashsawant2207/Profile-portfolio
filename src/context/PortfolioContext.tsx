@@ -23,7 +23,14 @@ export interface DisintegrationRequest {
   rect: DisintegrationRect;
 }
 
+export type ThemeMode = 'dark' | 'light';
+
+const THEME_STORAGE_KEY = 'yash_sawant_theme';
+
 interface PortfolioContextValue {
+  theme: ThemeMode;
+  setTheme: (theme: ThemeMode) => void;
+  toggleTheme: () => void;
   activeProject: ProjectCaseStudy | null;
   openProject: (project: ProjectCaseStudy) => void;
   closeProject: (rect?: DisintegrationRect | null) => void;
@@ -44,6 +51,7 @@ interface PortfolioContextValue {
 const PortfolioContext = createContext<PortfolioContextValue | null>(null);
 
 export function PortfolioProvider({ children }: { children: React.ReactNode }) {
+  const [theme, setThemeState] = useState<ThemeMode>('dark');
   const [activeProject, setActiveProject] = useState<ProjectCaseStudy | null>(null);
   const [disintegration, setDisintegration] = useState<DisintegrationRequest | null>(
     null
@@ -57,6 +65,49 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
   const scrollVelocityRef = useRef(0);
   const appShellRef = useRef<HTMLDivElement | null>(null);
   const seqRef = useRef(1);
+
+  useEffect(() => {
+    try {
+      const attr = document.documentElement.getAttribute('data-theme');
+      const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
+      const initial: ThemeMode =
+        stored === 'light' || stored === 'dark'
+          ? stored
+          : attr === 'light'
+            ? 'light'
+            : 'dark';
+      setThemeState(initial);
+      document.documentElement.setAttribute('data-theme', initial);
+      document.documentElement.style.colorScheme = initial;
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
+
+  const setTheme = useCallback((next: ThemeMode) => {
+    setThemeState(next);
+    document.documentElement.setAttribute('data-theme', next);
+    document.documentElement.style.colorScheme = next;
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, next);
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
+
+  const toggleTheme = useCallback(() => {
+    setThemeState((prev) => {
+      const next: ThemeMode = prev === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      document.documentElement.style.colorScheme = next;
+      try {
+        window.localStorage.setItem(THEME_STORAGE_KEY, next);
+      } catch {
+        // ignore storage errors
+      }
+      return next;
+    });
+  }, []);
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -122,6 +173,9 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
 
   const value = useMemo<PortfolioContextValue>(
     () => ({
+      theme,
+      setTheme,
+      toggleTheme,
       activeProject,
       openProject,
       closeProject,
@@ -139,6 +193,9 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
       clearRouteCurtain,
     }),
     [
+      theme,
+      setTheme,
+      toggleTheme,
       activeProject,
       openProject,
       closeProject,

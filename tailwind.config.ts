@@ -5,17 +5,18 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        obsidian: '#0B0B0C',
-        midnight: '#081426',
-        archival: '#F4F3EF',
-        paper: '#F6F5F0',
+        obsidian: 'var(--bg-obsidian)',
+        midnight: 'var(--bg-midnight)',
+        archival: 'var(--surface-archival)',
+        paper: 'var(--surface-card)',
+        elevated: 'var(--surface-elevated)',
         ink: {
-          primary: '#F2F0EB',
-          secondary: '#8C8A84',
-          dark: '#0B0B0C',
-          muted: '#52504B',
+          primary: 'var(--ink-primary)',
+          secondary: 'var(--ink-secondary)',
+          dark: 'var(--ink-dark)',
+          muted: 'var(--ink-dark-muted)',
         },
-        signal: '#D95D39',
+        signal: 'var(--accent-signal)',
       },
       fontFamily: {
         display: ['var(--font-display)', 'sans-serif'],
@@ -24,9 +25,9 @@ const config: Config = {
         sans: ['var(--font-sans)', 'sans-serif'],
       },
       borderColor: {
-        hairline: 'rgba(242, 240, 235, 0.12)',
-        'hairline-strong': 'rgba(242, 240, 235, 0.24)',
-        'dark-hairline': 'rgba(11, 11, 12, 0.14)',
+        hairline: 'var(--border-hairline)',
+        'hairline-strong': 'var(--border-hairline-strong)',
+        'dark-hairline': 'var(--border-dark-hairline)',
       },
       letterSpacing: {
         tightest: '-0.04em',

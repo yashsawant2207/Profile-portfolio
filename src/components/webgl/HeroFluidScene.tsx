@@ -16,10 +16,13 @@ import {
   HERO_REVEAL_VERTEX,
 } from './shaders/heroReveal.glsl';
 
+import type { ThemeMode } from '@/context/PortfolioContext';
+
 interface HeroFluidSceneProps {
   trackRef: React.RefObject<HTMLDivElement | null>;
   reducedMotion: boolean;
   isVisible: boolean;
+  theme: ThemeMode;
 }
 
 const SIM_RES = 128;
@@ -41,6 +44,7 @@ export function HeroFluidScene({
   trackRef,
   reducedMotion,
   isVisible,
+  theme,
 }: HeroFluidSceneProps) {
   const { gl } = useThree();
   const rectSizeRef = useRef({ width: 1440, height: 900 });
@@ -145,6 +149,7 @@ export function HeroFluidScene({
         uTime: { value: 0 },
         uResolution: { value: new THREE.Vector2(1440, 900) },
         uReducedMotion: { value: 0 },
+        uIsLight: { value: theme === 'light' ? 1 : 0 },
       },
       depthTest: false,
       depthWrite: false,
@@ -270,6 +275,15 @@ export function HeroFluidScene({
     displayMat.uniforms.uTime.value = state.clock.elapsedTime;
     displayMat.uniforms.uResolution.value.set(rectW, rectH);
     displayMat.uniforms.uReducedMotion.value = reducedMotion ? 1.0 : 0.0;
+    const targetLight = theme === 'light' ? 1.0 : 0.0;
+    displayMat.uniforms.uIsLight.value = reducedMotion
+      ? targetLight
+      : THREE.MathUtils.damp(
+          displayMat.uniforms.uIsLight.value,
+          targetLight,
+          10,
+          Math.min(delta, 0.05)
+        );
 
     if (!isVisible || reducedMotion) {
       return;

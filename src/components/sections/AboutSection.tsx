@@ -139,7 +139,7 @@ export function AboutSection() {
             <div className="pt-4 grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div className="border border-dark-hairline bg-paper p-4">
                 <svg viewBox="0 0 160 54" className="w-full h-12 block mb-3" aria-hidden="true">
-                  <path d="M0 44 L26 28 L54 34 L88 10 L122 24 L160 8" fill="none" stroke="#0B0B0C" strokeWidth="1.4" />
+                  <path d="M0 44 L26 28 L54 34 L88 10 L122 24 L160 8" fill="none" stroke="var(--ink-dark)" strokeWidth="1.4" />
                   <path d="M12 42 Q 58 22, 96 30 T 156 16" fill="none" stroke="#D95D39" strokeWidth="1.2" strokeDasharray="3 2" />
                 </svg>
                 <p className="font-mono text-[10px] tracking-[0.08em] uppercase text-signal">
@@ -152,9 +152,9 @@ export function AboutSection() {
 
               <div className="border border-dark-hairline bg-paper p-4">
                 <svg viewBox="0 0 160 54" className="w-full h-12 block mb-3" aria-hidden="true">
-                  <ellipse cx="52" cy="27" rx="22" ry="15" fill="rgba(148,118,168,0.2)" stroke="#0B0B0C" strokeWidth="1.3" />
+                  <ellipse cx="52" cy="27" rx="22" ry="15" fill="rgba(148,118,168,0.2)" stroke="var(--ink-dark)" strokeWidth="1.3" />
                   <ellipse cx="96" cy="29" rx="24" ry="16" fill="rgba(217,93,57,0.22)" stroke="#D95D39" strokeWidth="1.4" />
-                  <rect x="70" y="10" width="52" height="36" fill="none" stroke="rgba(11,11,12,0.35)" strokeDasharray="3 2" strokeWidth="1" />
+                  <rect x="70" y="10" width="52" height="36" fill="none" stroke="var(--border-dark-hairline)" strokeDasharray="3 2" strokeWidth="1" />
                 </svg>
                 <p className="font-mono text-[10px] tracking-[0.08em] uppercase text-signal">
                   Computer Vision
@@ -166,7 +166,7 @@ export function AboutSection() {
 
               <div className="border border-dark-hairline bg-paper p-4">
                 <svg viewBox="0 0 160 54" className="w-full h-12 block mb-3" aria-hidden="true">
-                  <line x1="0" y1="27" x2="160" y2="27" stroke="rgba(11,11,12,0.2)" strokeWidth="1" />
+                  <line x1="0" y1="27" x2="160" y2="27" stroke="var(--border-dark-hairline)" strokeWidth="1" />
                   {[12, 20, 28, 36, 44, 52, 60, 68, 76, 84, 92, 100, 108, 116, 124, 132, 140, 148].map((x, idx) => {
                     const h = 3 + Math.abs(Math.sin(idx * 0.65)) * 18;
                     return (
@@ -176,7 +176,7 @@ export function AboutSection() {
                         y={27 - h}
                         width="3"
                         height={h * 2}
-                        fill={idx % 5 === 2 ? '#D95D39' : '#0B0B0C'}
+                        fill={idx % 5 === 2 ? '#D95D39' : 'var(--ink-dark)'}
                       />
                     );
                   })}
