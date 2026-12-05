@@ -50,23 +50,6 @@ export function AchievementsSection() {
       ref={sectionRef}
       className="relative z-20 bg-obsidian pt-24 pb-20 sm:pt-28 sm:pb-28 border-b border-hairline overflow-hidden"
     >
-      {/* Swiss Architectural Hairline Grid Background */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 z-0 pointer-events-none"
-      >
-        <div className="mx-auto h-full max-w-[1440px] px-5 sm:px-8 lg:px-12 grid grid-cols-3 lg:grid-cols-6">
-          <div className="border-l border-ink-primary/[0.05]" />
-          <div className="border-l border-ink-primary/[0.05]" />
-          <div className="border-l border-ink-primary/[0.05]" />
-          <div className="hidden lg:block border-l border-ink-primary/[0.05]" />
-          <div className="hidden lg:block border-l border-ink-primary/[0.05]" />
-          <div className="hidden lg:block border-l border-r border-ink-primary/[0.05]" />
-        </div>
-        <div className="absolute inset-x-0 top-[28%] border-t border-ink-primary/[0.05]" />
-        <div className="absolute inset-x-0 top-[62%] border-t border-ink-primary/[0.05]" />
-      </div>
-
       <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         {/* Top Editorial Bar */}
         <div className="flex items-center justify-between pb-5 mb-12 border-b border-hairline">

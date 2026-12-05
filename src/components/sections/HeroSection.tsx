@@ -64,23 +64,6 @@ export function HeroSection() {
         />
       </View>
 
-      {/* Architectural Swiss Hairline Grid Overlay */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 z-10 pointer-events-none"
-      >
-        <div className="mx-auto h-full max-w-[1440px] px-5 sm:px-8 lg:px-12 grid grid-cols-4 lg:grid-cols-6">
-          <div className="border-l border-ink-primary/[0.06]" />
-          <div className="border-l border-ink-primary/[0.06]" />
-          <div className="border-l border-ink-primary/[0.06]" />
-          <div className="border-l border-ink-primary/[0.06]" />
-          <div className="hidden lg:block border-l border-ink-primary/[0.06]" />
-          <div className="hidden lg:block border-l border-r border-ink-primary/[0.06]" />
-        </div>
-        <div className="absolute inset-x-0 top-[28%] border-t border-ink-primary/[0.06]" />
-        <div className="absolute inset-x-0 top-[68%] border-t border-ink-primary/[0.06]" />
-      </div>
-
       {/* Main bold display typography */}
       <div className="relative z-20 mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12 my-auto py-16 sm:py-24">
         <div className="w-full">

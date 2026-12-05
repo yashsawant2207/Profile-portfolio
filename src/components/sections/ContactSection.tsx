@@ -156,20 +156,12 @@ export function ContactSection() {
       className="relative z-20 bg-obsidian pt-28 pb-20 sm:pt-32 sm:pb-28"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-        {/* Midnight-Navy Split-Layout Container with Architectural Swiss Hairline Grid */}
+        {/* Midnight-Navy Split-Layout Container */}
         <div
           ref={showcaseRef}
           className="relative overflow-hidden rounded-2xl bg-midnight border border-hairline px-6 py-10 sm:px-10 sm:py-14 lg:px-14 lg:py-16"
         >
           <ContactParticles containerRef={showcaseRef} />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 z-0 pointer-events-none grid grid-cols-3 lg:grid-cols-4"
-          >
-            <div className="border-r border-ink-primary/[0.06]" />
-            <div className="border-r border-ink-primary/[0.06]" />
-            <div className="border-r border-ink-primary/[0.06]" />
-          </div>
 
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 items-start">
             {/* Left Column: Direct Voice & Contact Links */}
