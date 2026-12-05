@@ -19,10 +19,10 @@ interface Boid {
   speedScale: number;
 }
 
-const BOID_COUNT = 180;
-const SEPARATION_RADIUS = 19;
-const ALIGNMENT_RADIUS = 56;
-const COHESION_RADIUS = 72;
+const BOID_COUNT = 320;
+const SEPARATION_RADIUS = 15;
+const ALIGNMENT_RADIUS = 58;
+const COHESION_RADIUS = 78;
 const EVADE_RADIUS = 115;
 const EDGE_MARGIN = 26;
 
@@ -77,8 +77,8 @@ export function ContactParticles({ containerRef }: ContactParticlesProps) {
           y,
           vx: Math.cos(heading) * speed,
           vy: Math.sin(heading) * speed,
-          radius: i % 5 === 0 ? 2.1 : i % 2 === 0 ? 1.55 : 1.2,
-          alpha: 0.18 + Math.random() * 0.28,
+          radius: i % 5 === 0 ? 3.5 : i % 2 === 0 ? 2.65 : 1.95,
+          alpha: 0.24 + Math.random() * 0.34,
           isAccent: i % 9 === 2,
           phase: Math.random() * Math.PI * 2,
           speedScale: 0.85 + Math.random() * 0.35,
@@ -107,7 +107,7 @@ export function ContactParticles({ containerRef }: ContactParticlesProps) {
 
     const drawBoid = (b: Boid) => {
       ctx.fillStyle = b.isAccent
-        ? `rgba(${accentRgb}, ${Math.min(b.alpha + 0.14, 0.62)})`
+        ? `rgba(${accentRgb}, ${Math.min(b.alpha + 0.14, 0.72)})`
         : `rgba(${primaryRgb}, ${b.alpha})`;
       ctx.beginPath();
       ctx.arc(b.x, b.y, b.radius, 0, Math.PI * 2);
@@ -188,8 +188,8 @@ export function ContactParticles({ containerRef }: ContactParticlesProps) {
         if (cohCount > 0) {
           const cx = cohX / cohCount - b.x;
           const cy = cohY / cohCount - b.y;
-          ax += cx * 0.0011;
-          ay += cy * 0.0011;
+          ax += cx * 0.0014;
+          ay += cy * 0.0014;
         }
 
         // Smooth regional migratory current guiding schools across the canvas
