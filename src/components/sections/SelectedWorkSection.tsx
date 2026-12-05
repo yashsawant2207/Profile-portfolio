@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { View } from '@react-three/drei';
-import type { ProjectCaseStudy } from '@/data/portfolio';
+import { PROJECT_GITHUB_URLS, type ProjectCaseStudy } from '@/data/portfolio';
 import { usePortfolio } from '@/context/PortfolioContext';
 import { CylinderCarouselScene } from '@/components/webgl/CylinderCarouselScene';
 
@@ -70,6 +70,9 @@ export function SelectedWorkSection({ projects }: SelectedWorkSectionProps) {
 
   const count = Math.max(projects.length, 1);
   const currentProject = projects[activeIndex] ?? projects[0];
+  const currentGithubUrl = currentProject
+    ? PROJECT_GITHUB_URLS[currentProject.slug] ?? null
+    : null;
 
   useEffect(() => {
     const el = sectionRef.current;
@@ -222,6 +225,16 @@ export function SelectedWorkSection({ projects }: SelectedWorkSectionProps) {
             <span className="font-mono text-[11px] tracking-[0.12em] text-ink-secondary">
               {currentProject.stack.slice(0, 3).join(' · ')}
             </span>
+          )}
+          {currentGithubUrl && (
+            <a
+              href={currentGithubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-4 py-3 rounded border border-hairline-strong font-mono text-[11px] tracking-[0.1em] uppercase text-ink-primary hover:border-signal hover:text-signal transition-colors whitespace-nowrap"
+            >
+              GitHub ↗
+            </a>
           )}
           {currentProject && (
             <MagneticExploreButton

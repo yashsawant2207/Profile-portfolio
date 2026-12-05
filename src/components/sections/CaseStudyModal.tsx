@@ -2,7 +2,11 @@
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { usePortfolio } from '@/context/PortfolioContext';
-import { PROJECTS_DATA, type ProjectCaseStudy } from '@/data/portfolio';
+import {
+  PROJECT_GITHUB_URLS,
+  PROJECTS_DATA,
+  type ProjectCaseStudy,
+} from '@/data/portfolio';
 
 interface GallerySlide {
   src: string;
@@ -119,6 +123,7 @@ export function CaseStudyModal() {
   const slides = getProjectSlides(activeProject);
   const isGallery = slides.length > 1;
   const activeSlide = slides[slideIndex] ?? slides[0];
+  const githubUrl = PROJECT_GITHUB_URLS[activeProject.slug] ?? null;
 
   const stepSlide = (dir: -1 | 1) => {
     setSlideIndex((prev) => (prev + dir + slides.length) % slides.length);
@@ -192,15 +197,27 @@ export function CaseStudyModal() {
               </p>
             </div>
 
-            <div className="flex items-center justify-between pt-4 border-t border-hairline">
-              <button
-                type="button"
-                onClick={handleClose}
-                aria-label="Close case study"
-                className="font-mono text-[11px] tracking-[0.1em] uppercase text-ink-secondary hover:text-signal transition-colors"
-              >
-                × Close [Esc]
-              </button>
+            <div className="flex items-center justify-between gap-4 pt-4 border-t border-hairline">
+              <div className="flex items-center gap-5">
+                <button
+                  type="button"
+                  onClick={handleClose}
+                  aria-label="Close case study"
+                  className="font-mono text-[11px] tracking-[0.1em] uppercase text-ink-secondary hover:text-signal transition-colors"
+                >
+                  × Close [Esc]
+                </button>
+                {githubUrl && (
+                  <a
+                    href={githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-mono text-[11px] tracking-[0.1em] uppercase text-signal hover:text-ink-primary transition-colors"
+                  >
+                    View on GitHub ↗
+                  </a>
+                )}
+              </div>
 
               <div className="flex items-center gap-3 font-mono text-[12px] text-ink-secondary">
                 <button

@@ -3,7 +3,11 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { TEDX_VIDEO_URL, type ExperienceItem } from '@/data/portfolio';
+import {
+  RAJYOG_GITHUB_URL,
+  TEDX_VIDEO_URL,
+  type ExperienceItem,
+} from '@/data/portfolio';
 import { usePortfolio } from '@/context/PortfolioContext';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -20,12 +24,23 @@ function getExperienceImage(item: ExperienceItem): string {
   return '/experience/ieee.jpg';
 }
 
-function getExperienceLink(item: ExperienceItem): string | null {
-  if (
-    item.id === 'exp-tedx' ||
-    item.organization.toLowerCase().includes('tedx')
-  ) {
-    return TEDX_VIDEO_URL;
+function getExperienceLink(
+  item: ExperienceItem
+): { href: string; label: string; ariaLabel: string } | null {
+  const org = item.organization.toLowerCase();
+  if (item.id === 'exp-tedx' || org.includes('tedx')) {
+    return {
+      href: TEDX_VIDEO_URL,
+      label: 'Watch TEDx talk on YouTube',
+      ariaLabel: `Watch ${item.organization} on YouTube`,
+    };
+  }
+  if (item.id === 'exp-rajyog' || org.includes('rajyog')) {
+    return {
+      href: RAJYOG_GITHUB_URL,
+      label: 'View on GitHub',
+      ariaLabel: `View ${item.organization} project on GitHub`,
+    };
   }
   return null;
 }
@@ -145,7 +160,7 @@ export function ExperienceSection({ experiences }: ExperienceSectionProps) {
         <div className="divide-y divide-hairline border-b border-hairline">
           {experiences.map((item) => {
             const imgSrc = getExperienceImage(item);
-            const videoHref = getExperienceLink(item);
+            const extLink = getExperienceLink(item);
             const imageFrame = (
               <div
                 className={`relative aspect-[16/10] w-full overflow-hidden rounded-[10px] ${
@@ -186,12 +201,12 @@ export function ExperienceSection({ experiences }: ExperienceSectionProps) {
               >
                 {/* Atmospheric blend in dark mode; crisp gallery-framed print in light mode */}
                 <div className="lg:col-span-3">
-                  {videoHref ? (
+                  {extLink ? (
                     <a
-                      href={videoHref}
+                      href={extLink.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={`Watch ${item.organization} on YouTube`}
+                      aria-label={extLink.ariaLabel}
                       className="block"
                     >
                       {imageFrame}
@@ -221,14 +236,14 @@ export function ExperienceSection({ experiences }: ExperienceSectionProps) {
                   <p className="font-sans text-[15px] leading-[1.75] text-ink-primary/80">
                     {renderFormattedSummary(item.summary)}
                   </p>
-                  {videoHref && (
+                  {extLink && (
                     <a
-                      href={videoHref}
+                      href={extLink.href}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="mt-3 inline-flex items-center gap-1.5 font-mono text-[11px] tracking-[0.1em] uppercase text-signal hover:text-ink-primary transition-colors"
                     >
-                      <span>Watch TEDx talk on YouTube</span>
+                      <span>{extLink.label}</span>
                       <span aria-hidden="true">↗</span>
                     </a>
                   )}

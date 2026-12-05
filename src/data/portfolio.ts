@@ -28,6 +28,14 @@ export interface CapabilityGroup {
 
 export const TEDX_VIDEO_URL = 'https://youtu.be/BM79zxVBxsc';
 
+export const PROJECT_GITHUB_URLS: Record<string, string> = {
+  orbital: 'https://github.com/yashsawant2207/Orbital',
+  'cellular-segmentation': 'https://github.com/yashsawant2207/Detectron2_BloodCell',
+};
+
+export const RAJYOG_GITHUB_URL =
+  'https://github.com/yashsawant2207/Asana-AI-main';
+
 export const HERO_DATA = {
   name: 'YASH SAWANT',
   headline: 'Engineer, Musician, Research Enthusiast, Thinker, Speaker',
