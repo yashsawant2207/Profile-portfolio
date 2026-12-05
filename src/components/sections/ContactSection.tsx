@@ -3,6 +3,7 @@
 import React, { useRef, useState } from 'react';
 import { CONTACT_DATA } from '@/data/portfolio';
 import { Magnetic } from '@/components/ui/Magnetic';
+import { ContactParticles } from '@/components/canvas2d/ContactParticles';
 import { usePortfolio } from '@/context/PortfolioContext';
 
 interface FormState {
@@ -69,6 +70,7 @@ function SocialIcon({ id }: { id: SocialId }) {
 
 export function ContactSection() {
   const { reducedMotion } = usePortfolio();
+  const showcaseRef = useRef<HTMLDivElement>(null);
   const formContainerRef = useRef<HTMLDivElement>(null);
   const messageRef = useRef<HTMLTextAreaElement>(null);
   const [form, setForm] = useState<FormState>(INITIAL_FORM);
@@ -155,7 +157,11 @@ export function ContactSection() {
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         {/* Midnight-Navy Split-Layout Container with Architectural Swiss Hairline Grid */}
-        <div className="relative overflow-hidden rounded-2xl bg-midnight border border-hairline px-6 py-10 sm:px-10 sm:py-14 lg:px-14 lg:py-16">
+        <div
+          ref={showcaseRef}
+          className="relative overflow-hidden rounded-2xl bg-midnight border border-hairline px-6 py-10 sm:px-10 sm:py-14 lg:px-14 lg:py-16"
+        >
+          <ContactParticles containerRef={showcaseRef} />
           <div
             aria-hidden="true"
             className="absolute inset-0 z-0 pointer-events-none grid grid-cols-3 lg:grid-cols-4"
