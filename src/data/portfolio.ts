@@ -277,7 +277,7 @@ export const CAPABILITIES_DATA: CapabilityGroup[] = [
 ];
 
 export const CONTACT_DATA = {
-  eyebrow: 'AVAILABLE FOR RESEARCH & ENGINEERING ROLES',
+  eyebrow: 'OPEN TO RESEARCH & ENGINEERING ROLES',
   headlineLead: "Let's build something",
   headlineAccent: 'worth shipping.',
   email: 'sawantyash2207@gmail.com',
@@ -289,17 +289,20 @@ export const CONTACT_DATA = {
     'https://www.linkedin.com/in/yash-sawant22',
   socials: [
     {
+      id: 'github' as const,
       label: 'GitHub',
       href:
         process.env.NEXT_PUBLIC_GITHUB_URL || 'https://github.com/yashsawant2207/',
     },
     {
+      id: 'linkedin' as const,
       label: 'LinkedIn',
       href:
         process.env.NEXT_PUBLIC_LINKEDIN_URL ||
         'https://www.linkedin.com/in/yash-sawant22',
     },
     {
+      id: 'instagram' as const,
       label: 'Instagram',
       href:
         process.env.NEXT_PUBLIC_INSTAGRAM_URL ||

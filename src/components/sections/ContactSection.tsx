@@ -21,6 +21,52 @@ const INITIAL_FORM: FormState = {
   website: '',
 };
 
+type SocialId = (typeof CONTACT_DATA.socials)[number]['id'];
+
+function SocialIcon({ id }: { id: SocialId }) {
+  switch (id) {
+    case 'github':
+      return (
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          className="w-4 h-4 shrink-0 text-ink-primary/85 group-hover:text-ink-primary transition-colors"
+          fill="currentColor"
+        >
+          <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+        </svg>
+      );
+    case 'linkedin':
+      return (
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          className="w-4 h-4 shrink-0 text-ink-primary/85 group-hover:text-ink-primary transition-colors"
+          fill="currentColor"
+        >
+          <path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z" />
+        </svg>
+      );
+    case 'instagram':
+      return (
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          className="w-4 h-4 shrink-0 text-ink-primary/85 group-hover:text-ink-primary transition-colors"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <rect x="3" y="3" width="18" height="18" rx="5" />
+          <circle cx="12" cy="12" r="4" />
+          <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none" />
+        </svg>
+      );
+  }
+}
+
 export function ContactSection() {
   const { reducedMotion } = usePortfolio();
   const formContainerRef = useRef<HTMLDivElement>(null);
@@ -186,26 +232,26 @@ export function ContactSection() {
                 </div>
 
                 <div className="pt-5 border-t border-hairline">
-                  <div className="flex flex-col sm:flex-row sm:items-baseline gap-x-6 gap-y-2.5">
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-x-6 gap-y-2.5">
                     <span className="font-mono text-[10px] tracking-[0.12em] uppercase text-ink-secondary shrink-0">
                       SOCIALS
                     </span>
-                    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[12px] tracking-[0.04em] text-ink-secondary">
-                      {CONTACT_DATA.socials.map((social, idx) => (
-                        <React.Fragment key={social.label}>
-                          {idx > 0 && <span aria-hidden="true">·</span>}
-                          <Magnetic>
-                            <a
-                              href={social.href}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="inline-flex items-center gap-1 hover:text-ink-primary transition-colors"
-                            >
-                              <span>{social.label}</span>
-                              <span aria-hidden="true">↗</span>
-                            </a>
-                          </Magnetic>
-                        </React.Fragment>
+                    <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5 font-mono text-[12px] tracking-[0.04em] text-ink-secondary">
+                      {CONTACT_DATA.socials.map((social) => (
+                        <Magnetic key={social.label}>
+                          <a
+                            href={social.href}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="group inline-flex items-center gap-2 hover:text-ink-primary transition-colors"
+                          >
+                            <SocialIcon id={social.id} />
+                            <span>{social.label}</span>
+                            <span aria-hidden="true" className="text-[11px] opacity-75 group-hover:opacity-100">
+                              ↗
+                            </span>
+                          </a>
+                        </Magnetic>
                       ))}
                     </div>
                   </div>
@@ -380,35 +426,33 @@ export function ContactSection() {
         </div>
 
         {/* Dedicated "Open to Research" Tile on Obsidian Ground */}
-        <div className="mt-4 sm:mt-5 rounded-xl border border-hairline bg-[#0F1115] px-6 py-5 sm:px-10 sm:py-6 lg:px-14 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 lg:gap-8">
-          <div className="min-w-0 space-y-1.5">
-            <div className="flex items-center gap-2.5">
-              <span
-                aria-hidden="true"
-                className="inline-block w-2 h-2 rounded-full bg-signal shrink-0"
-              />
-              <span className="font-mono text-[11px] tracking-[0.12em] uppercase text-ink-primary">
-                OPEN TO RESEARCH
-              </span>
-            </div>
-            <p className="font-sans text-[13px] sm:text-[14px] leading-[1.55] text-ink-secondary">
-              Research assistantships, graduate &amp; lab collaborations in AI/ML,
-              NLP, Computer Vision, and Satellite Remote Sensing.
-            </p>
+        <div className="mt-5 sm:mt-6 rounded-2xl border border-hairline bg-midnight px-6 py-5 sm:px-10 sm:py-6 lg:px-14 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 lg:gap-8">
+          <div className="flex items-center gap-2.5 shrink-0">
+            <span
+              aria-hidden="true"
+              className="inline-block w-2 h-2 rounded-full bg-signal shrink-0"
+            />
+            <span className="font-mono text-[11px] tracking-[0.12em] uppercase text-signal">
+              OPEN TO RESEARCH
+            </span>
           </div>
 
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 shrink-0">
-            <span className="font-mono text-[11px] tracking-[0.1em] uppercase text-ink-secondary">
-              AI · NLP · VISION · SAR
-            </span>
-            <a
-              href="#contact-form"
-              onClick={handleSendResearchNote}
-              className="font-mono text-[12px] tracking-[0.04em] text-ink-primary hover:text-signal transition-colors whitespace-nowrap"
-            >
-              Send research note ↑
-            </a>
-          </div>
+          <p className="font-sans text-[13px] sm:text-[14px] leading-[1.5] text-ink-primary/90 lg:max-w-[440px]">
+            Research assistantships, graduate &amp; lab collaborations in AI/ML,
+            NLP, Computer Vision, and Satellite Remote Sensing.
+          </p>
+
+          <span className="font-mono text-[11px] tracking-[0.12em] uppercase text-ink-secondary whitespace-nowrap shrink-0">
+            AI · NLP · VISION · SAR
+          </span>
+
+          <a
+            href="#contact-form"
+            onClick={handleSendResearchNote}
+            className="font-mono text-[12px] tracking-[0.04em] text-signal hover:text-ink-primary transition-colors whitespace-nowrap shrink-0"
+          >
+            Send research note ↗
+          </a>
         </div>
       </div>
     </section>
