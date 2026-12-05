@@ -28,7 +28,6 @@ const SUBTITLES: Record<string, string> = {
   avani: 'AVANI',
   'cellular-segmentation': 'Blood Cell Masking',
   taskflow: 'TaskFlow',
-  'asana-ai': 'Asana AI',
   spectravision: 'SpectraVision',
   'movie-recommendation': 'Movie Recommender',
 };
@@ -40,7 +39,6 @@ const ARTWORK_PATHS: Record<string, string> = {
   avani: '/projects/avani.jpg',
   'cellular-segmentation': '/projects/cellular.jpg',
   taskflow: '/projects/taskflow.svg',
-  'asana-ai': '/experience/rajyog.jpg',
   spectravision: '/projects/spectravision.svg',
   'movie-recommendation': '/projects/movie-recommendation.svg',
 };

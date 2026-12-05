@@ -32,7 +32,6 @@ export const PROJECT_GITHUB_URLS: Record<string, string> = {
   orbital: 'https://github.com/yashsawant2207/Orbital',
   'cellular-segmentation': 'https://github.com/yashsawant2207/Detectron2_BloodCell',
   taskflow: 'https://github.com/yashsawant2207/taskflow',
-  'asana-ai': 'https://github.com/yashsawant2207/Asana-AI-main',
   spectravision: 'https://github.com/yashsawant2207/SpectraVision',
   'movie-recommendation':
     'https://github.com/yashsawant2207/movierecommendationsystem',
@@ -61,16 +60,6 @@ export const OTHER_GITHUB_PROJECTS: GitHubProjectItem[] = [
     description:
       'Offline-first React Native & Expo task, habit, and focus manager combining multi-factor prioritization, online EMA preference learning, and a hybrid local/cloud voice assistant (JARVIS).',
     stack: ['TypeScript', 'React Native', 'Expo', 'Local NLP', 'Porcupine'],
-  },
-  {
-    name: 'Asana AI',
-    repo: 'Asana-AI-main',
-    url: 'https://github.com/yashsawant2207/Asana-AI-main',
-    timeframe: 'Jul 2026',
-    domain: 'Computer Vision / Coaching',
-    description:
-      'Real-time yoga posture coaching app combining a React (Vite) frontend with a FastAPI and MediaPipe pose-tracking backend over WebSockets and voice alignment guidance.',
-    stack: ['TypeScript', 'React', 'FastAPI', 'MediaPipe', 'WebSockets'],
   },
   {
     name: 'SpectraVision',
@@ -110,7 +99,7 @@ export const HERO_DATA = {
 export const PROJECTS_DATA: ProjectCaseStudy[] = [
   {
     slug: 'shadaj',
-    indexLabel: '01 / 09',
+    indexLabel: '01 / 08',
     title: 'SHADAJ',
     timeframe: 'Feb 2026 – Present',
     domain: 'AI / DSP',
@@ -124,7 +113,7 @@ export const PROJECTS_DATA: ProjectCaseStudy[] = [
   },
   {
     slug: 'lawshift',
-    indexLabel: '02 / 09',
+    indexLabel: '02 / 08',
     title: 'LawShift',
     timeframe: 'Oct 2026',
     domain: 'NLP / Legal Tech',
@@ -138,7 +127,7 @@ export const PROJECTS_DATA: ProjectCaseStudy[] = [
   },
   {
     slug: 'orbital',
-    indexLabel: '03 / 09',
+    indexLabel: '03 / 08',
     title: 'ORBITAL',
     timeframe: 'Sep 2026',
     domain: '3D WebGL / Orbital Analytics',
@@ -152,7 +141,7 @@ export const PROJECTS_DATA: ProjectCaseStudy[] = [
   },
   {
     slug: 'avani',
-    indexLabel: '04 / 09',
+    indexLabel: '04 / 08',
     title: 'AVANI',
     timeframe: 'Jul 2025 – Nov 2025',
     domain: 'Computer Vision / Remote Sensing',
@@ -171,7 +160,7 @@ export const PROJECTS_DATA: ProjectCaseStudy[] = [
   },
   {
     slug: 'cellular-segmentation',
-    indexLabel: '05 / 09',
+    indexLabel: '05 / 08',
     title: 'Cellular Segmentation',
     timeframe: 'Aug 2025',
     domain: 'Biomedical Vision',
@@ -185,7 +174,7 @@ export const PROJECTS_DATA: ProjectCaseStudy[] = [
   },
   {
     slug: 'taskflow',
-    indexLabel: '06 / 09',
+    indexLabel: '06 / 08',
     title: 'TaskFlow',
     timeframe: 'Dec 2026',
     domain: 'Mobile / AI Productivity',
@@ -198,22 +187,8 @@ export const PROJECTS_DATA: ProjectCaseStudy[] = [
     sortOrder: 6,
   },
   {
-    slug: 'asana-ai',
-    indexLabel: '07 / 09',
-    title: 'Asana AI',
-    timeframe: 'Jul 2026',
-    domain: 'Computer Vision / Coaching',
-    hook: 'Real-time yoga posture coaching pairing a React frontend with a FastAPI & MediaPipe pose-tracking engine over WebSockets.',
-    problem:
-      'Self-guided yoga practice lacks live joint-alignment feedback, while naive threshold alerts stutter or trigger false warnings under varied camera framing.',
-    architecture:
-      'React (Vite) client streaming webcam frames over WebSockets to a FastAPI + MediaPipe landmark pipeline, with visibility tolerance boundaries and debounced state-based voice alignment cues across 12 classic asanas.',
-    stack: ['TypeScript', 'React', 'FastAPI', 'MediaPipe', 'WebSockets'],
-    sortOrder: 7,
-  },
-  {
     slug: 'spectravision',
-    indexLabel: '08 / 09',
+    indexLabel: '07 / 08',
     title: 'SpectraVision',
     timeframe: 'Apr 2026',
     domain: 'Geospatial Vision',
@@ -223,11 +198,11 @@ export const PROJECTS_DATA: ProjectCaseStudy[] = [
     architecture:
       'Python geospatial pipeline using Rasterio and GeoPandas for percentile-stretched Sentinel-2 ingestion, computing NDVI, NDWI, MNDWI, SAVI, NDBI, and ARVI paired with OpenCV Canny edge and forest-boundary segmentation.',
     stack: ['Python', 'Rasterio', 'GeoPandas', 'OpenCV', 'Sentinel-2'],
-    sortOrder: 8,
+    sortOrder: 7,
   },
   {
     slug: 'movie-recommendation',
-    indexLabel: '09 / 09',
+    indexLabel: '08 / 08',
     title: 'Movie Recommendation System',
     timeframe: 'Dec 2026',
     domain: 'Machine Learning',
@@ -237,7 +212,7 @@ export const PROJECTS_DATA: ProjectCaseStudy[] = [
     architecture:
       'Python and Jupyter Notebook recommendation pipeline backed by serialized movie metadata, user profiles, watch history, and precomputed similarity matrices.',
     stack: ['Python', 'Jupyter Notebook', 'Similarity Matrix'],
-    sortOrder: 9,
+    sortOrder: 8,
   },
 ];
 

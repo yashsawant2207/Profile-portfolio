@@ -3,7 +3,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { View } from '@react-three/drei';
 import {
-  OTHER_GITHUB_PROJECTS,
   PROJECT_GITHUB_URLS,
   type ProjectCaseStudy,
 } from '@/data/portfolio';
@@ -56,7 +55,6 @@ const BACKDROP_TITLES: Record<string, string> = {
   avani: 'AVANI',
   'cellular-segmentation': 'CELLULAR',
   taskflow: 'TASKFLOW',
-  'asana-ai': 'ASANA AI',
   spectravision: 'SPECTRA',
   'movie-recommendation': 'RECOMMENDER',
 };
@@ -255,18 +253,18 @@ export function SelectedWorkSection({ projects }: SelectedWorkSectionProps) {
       </div>
     </section>
 
-      {/* Other Non-Portfolio GitHub Repositories */}
+      {/* Repositories & Builds Archive Grid (all projects from the 3D carousel) */}
       <section className="relative z-20 bg-obsidian border-t border-hairline py-20 sm:py-24">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-10 border-b border-hairline">
             <div>
               <p className="font-mono text-[11px] tracking-[0.14em] uppercase text-signal mb-2">
-                GitHub Archive
+                Project Index
               </p>
               <h2 className="font-display font-bold text-[clamp(1.85rem,3.4vw,2.8rem)] leading-[1.05] tracking-editorial text-ink-primary">
-                More{' '}
+                Repositories{' '}
                 <span className="font-serif italic font-normal">
-                  Repositories &amp; Builds
+                  &amp; Builds
                 </span>
               </h2>
             </div>
@@ -283,49 +281,71 @@ export function SelectedWorkSection({ projects }: SelectedWorkSectionProps) {
           </div>
 
           <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-5">
-            {OTHER_GITHUB_PROJECTS.map((repo, idx) => (
-              <a
-                key={repo.repo}
-                href={repo.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex flex-col justify-between p-6 border border-hairline hover:border-signal transition-colors bg-obsidian"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-3 mb-4 font-mono text-[10px] tracking-[0.1em] uppercase">
-                    <span className="text-signal">
-                      {String(idx + 1).padStart(2, '0')} · {repo.domain}
-                    </span>
-                    <span className="text-ink-secondary">{repo.timeframe}</span>
-                  </div>
+            {projects.map((project, idx) => {
+              const githubUrl = PROJECT_GITHUB_URLS[project.slug] ?? null;
+              return (
+                <article
+                  key={project.slug}
+                  className="group flex flex-col justify-between p-6 border border-hairline hover:border-signal transition-colors bg-obsidian"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-3 mb-4 font-mono text-[10px] tracking-[0.1em] uppercase">
+                      <span className="text-signal truncate">
+                        {String(idx + 1).padStart(2, '0')} · {project.domain}
+                      </span>
+                      <span className="text-ink-secondary shrink-0">
+                        {project.timeframe}
+                      </span>
+                    </div>
 
-                  <div className="flex items-start justify-between gap-3">
-                    <h3 className="font-display font-semibold text-xl text-ink-primary group-hover:text-signal transition-colors">
-                      {repo.name}
-                    </h3>
-                    <span
-                      aria-hidden="true"
-                      className="font-mono text-sm text-ink-secondary group-hover:text-signal group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0"
+                    <button
+                      type="button"
+                      onClick={() => openProject(project)}
+                      className="w-full text-left flex items-start justify-between gap-3 focus:outline-none"
                     >
-                      ↗
-                    </span>
+                      <h3 className="font-display font-semibold text-xl text-ink-primary group-hover:text-signal transition-colors">
+                        {project.title}
+                      </h3>
+                      <span
+                        aria-hidden="true"
+                        className="font-mono text-sm text-ink-secondary group-hover:text-signal group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0"
+                      >
+                        ↗
+                      </span>
+                    </button>
+
+                    <p className="mt-3 font-sans text-[13.5px] leading-[1.65] text-ink-secondary">
+                      {project.hook}
+                    </p>
                   </div>
 
-                  <p className="mt-3 font-sans text-[13.5px] leading-[1.65] text-ink-secondary">
-                    {repo.description}
-                  </p>
-                </div>
-
-                <div className="mt-6 pt-4 border-t border-hairline flex items-center justify-between gap-3">
-                  <span className="font-mono text-[11px] tracking-[0.04em] text-ink-primary/80 truncate">
-                    {repo.stack.slice(0, 3).join(' · ')}
-                  </span>
-                  <span className="font-mono text-[10px] tracking-[0.08em] uppercase text-ink-secondary group-hover:text-signal transition-colors shrink-0">
-                    /{repo.repo}
-                  </span>
-                </div>
-              </a>
-            ))}
+                  <div className="mt-6 pt-4 border-t border-hairline flex items-center justify-between gap-3">
+                    <span className="font-mono text-[11px] tracking-[0.04em] text-ink-primary/80 truncate">
+                      {project.stack.slice(0, 3).join(' · ')}
+                    </span>
+                    <div className="flex items-center gap-3 shrink-0">
+                      {githubUrl && (
+                        <a
+                          href={githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-mono text-[10px] tracking-[0.08em] uppercase text-ink-secondary hover:text-signal transition-colors"
+                        >
+                          GitHub ↗
+                        </a>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => openProject(project)}
+                        className="font-mono text-[10px] tracking-[0.08em] uppercase text-signal hover:text-ink-primary transition-colors"
+                      >
+                        Case Study
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>

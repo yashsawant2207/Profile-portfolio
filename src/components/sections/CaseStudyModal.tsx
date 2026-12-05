@@ -49,12 +49,6 @@ const PROJECT_GALLERIES: Record<string, GallerySlide[]> = {
       caption: 'TaskFlow — Chronotype Priority & Voice Engine',
     },
   ],
-  'asana-ai': [
-    {
-      src: '/experience/rajyog.jpg',
-      caption: 'Asana AI — Real-Time MediaPipe Pose Coaching',
-    },
-  ],
   spectravision: [
     {
       src: '/projects/spectravision.svg',
