@@ -204,30 +204,12 @@ export function ContactSection() {
                   </button>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[12px] tracking-[0.04em] text-ink-secondary">
+                <div className="font-mono text-[12px] tracking-[0.04em] text-ink-secondary">
                   <a
                     href={`tel:${CONTACT_DATA.phone.replace(/\s+/g, '')}`}
                     className="hover:text-ink-primary transition-colors"
                   >
                     {CONTACT_DATA.phone}
-                  </a>
-                  <span aria-hidden="true">·</span>
-                  <a
-                    href={CONTACT_DATA.githubUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="hover:text-ink-primary transition-colors"
-                  >
-                    GitHub ↗
-                  </a>
-                  <span aria-hidden="true">·</span>
-                  <a
-                    href={CONTACT_DATA.linkedinUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="hover:text-ink-primary transition-colors"
-                  >
-                    LinkedIn ↗
                   </a>
                 </div>
 
