@@ -27,6 +27,10 @@ const SUBTITLES: Record<string, string> = {
   orbital: 'Orbital Environment Intel',
   avani: 'AVANI',
   'cellular-segmentation': 'Blood Cell Masking',
+  taskflow: 'TaskFlow',
+  'asana-ai': 'Asana AI',
+  spectravision: 'SpectraVision',
+  'movie-recommendation': 'Movie Recommender',
 };
 
 const ARTWORK_PATHS: Record<string, string> = {
@@ -35,6 +39,10 @@ const ARTWORK_PATHS: Record<string, string> = {
   orbital: '/projects/orbital.jpg',
   avani: '/projects/avani.jpg',
   'cellular-segmentation': '/projects/cellular.jpg',
+  taskflow: '/projects/taskflow.svg',
+  'asana-ai': '/experience/rajyog.jpg',
+  spectravision: '/projects/spectravision.svg',
+  'movie-recommendation': '/projects/movie-recommendation.svg',
 };
 
 function drawFallbackArt(
@@ -145,8 +153,10 @@ export function CylinderCarouselScene({
     return () => ro.disconnect();
   }, [trackRef]);
 
-  // Wide landscape 4.8 x 3.1 proportions & ~6.2 cylinder radius
-  const radius = isCompact ? 4.2 : 6.2;
+  // Scale cylinder radius with project count so cards never overlap while keeping front card distance constant
+  const radius = isCompact
+    ? Math.max(4.2, count * 0.72)
+    : Math.max(6.2, count * 1.05);
   const cardWidth = isCompact ? 3.2 : 4.8;
   const cardHeight = isCompact ? 2.07 : 3.1;
 
@@ -405,7 +415,8 @@ export function CylinderCarouselScene({
   });
 
   const cameraZ = isCompact ? 6.6 : 7.5;
-  const cylinderZ = isCompact ? -2.2 : -3.85;
+  const frontZ = isCompact ? 2.0 : 2.35;
+  const cylinderZ = frontZ - radius;
 
   return (
     <>

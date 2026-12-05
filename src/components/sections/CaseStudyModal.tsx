@@ -43,6 +43,30 @@ const PROJECT_GALLERIES: Record<string, GallerySlide[]> = {
   'cellular-segmentation': [
     { src: '/projects/cellular.jpg', caption: 'Cellular Segmentation — Visual Output' },
   ],
+  taskflow: [
+    {
+      src: '/projects/taskflow.svg',
+      caption: 'TaskFlow — Chronotype Priority & Voice Engine',
+    },
+  ],
+  'asana-ai': [
+    {
+      src: '/experience/rajyog.jpg',
+      caption: 'Asana AI — Real-Time MediaPipe Pose Coaching',
+    },
+  ],
+  spectravision: [
+    {
+      src: '/projects/spectravision.svg',
+      caption: 'SpectraVision — Sentinel-2 Multispectral Pipeline',
+    },
+  ],
+  'movie-recommendation': [
+    {
+      src: '/projects/movie-recommendation.svg',
+      caption: 'Movie Recommendation System — Cosine Similarity Space',
+    },
+  ],
 };
 
 function getProjectSlides(project: ProjectCaseStudy): GallerySlide[] {

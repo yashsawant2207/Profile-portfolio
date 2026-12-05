@@ -55,6 +55,10 @@ const BACKDROP_TITLES: Record<string, string> = {
   orbital: 'ORBITAL',
   avani: 'AVANI',
   'cellular-segmentation': 'CELLULAR',
+  taskflow: 'TASKFLOW',
+  'asana-ai': 'ASANA AI',
+  spectravision: 'SPECTRA',
+  'movie-recommendation': 'RECOMMENDER',
 };
 
 export function SelectedWorkSection({ projects }: SelectedWorkSectionProps) {

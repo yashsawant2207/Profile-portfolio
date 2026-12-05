@@ -60,7 +60,19 @@ export async function getProjects(): Promise<{
       sortOrder: row.sort_order,
     }));
 
-    return { projects: mapped, source: 'supabase' };
+    const existingSlugs = new Set(mapped.map((p) => p.slug));
+    const merged = [
+      ...mapped,
+      ...PROJECTS_DATA.filter((p) => !existingSlugs.has(p.slug)),
+    ].sort((a, b) => a.sortOrder - b.sortOrder);
+
+    const total = merged.length;
+    const normalized = merged.map((p, idx) => ({
+      ...p,
+      indexLabel: `${String(idx + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`,
+    }));
+
+    return { projects: normalized, source: 'supabase' };
   } catch {
     return { projects: PROJECTS_DATA, source: 'seed' };
   }

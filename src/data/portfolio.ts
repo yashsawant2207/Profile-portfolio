@@ -31,6 +31,11 @@ export const TEDX_VIDEO_URL = 'https://youtu.be/BM79zxVBxsc';
 export const PROJECT_GITHUB_URLS: Record<string, string> = {
   orbital: 'https://github.com/yashsawant2207/Orbital',
   'cellular-segmentation': 'https://github.com/yashsawant2207/Detectron2_BloodCell',
+  taskflow: 'https://github.com/yashsawant2207/taskflow',
+  'asana-ai': 'https://github.com/yashsawant2207/Asana-AI-main',
+  spectravision: 'https://github.com/yashsawant2207/SpectraVision',
+  'movie-recommendation':
+    'https://github.com/yashsawant2207/movierecommendationsystem',
 };
 
 export const RAJYOG_GITHUB_URL =
@@ -105,7 +110,7 @@ export const HERO_DATA = {
 export const PROJECTS_DATA: ProjectCaseStudy[] = [
   {
     slug: 'shadaj',
-    indexLabel: '01 / 05',
+    indexLabel: '01 / 09',
     title: 'SHADAJ',
     timeframe: 'Feb 2026 – Present',
     domain: 'AI / DSP',
@@ -119,7 +124,7 @@ export const PROJECTS_DATA: ProjectCaseStudy[] = [
   },
   {
     slug: 'lawshift',
-    indexLabel: '02 / 05',
+    indexLabel: '02 / 09',
     title: 'LawShift',
     timeframe: 'Oct 2026',
     domain: 'NLP / Legal Tech',
@@ -133,7 +138,7 @@ export const PROJECTS_DATA: ProjectCaseStudy[] = [
   },
   {
     slug: 'orbital',
-    indexLabel: '03 / 05',
+    indexLabel: '03 / 09',
     title: 'ORBITAL',
     timeframe: 'Sep 2026',
     domain: '3D WebGL / Orbital Analytics',
@@ -147,7 +152,7 @@ export const PROJECTS_DATA: ProjectCaseStudy[] = [
   },
   {
     slug: 'avani',
-    indexLabel: '04 / 05',
+    indexLabel: '04 / 09',
     title: 'AVANI',
     timeframe: 'Jul 2025 – Nov 2025',
     domain: 'Computer Vision / Remote Sensing',
@@ -166,7 +171,7 @@ export const PROJECTS_DATA: ProjectCaseStudy[] = [
   },
   {
     slug: 'cellular-segmentation',
-    indexLabel: '05 / 05',
+    indexLabel: '05 / 09',
     title: 'Cellular Segmentation',
     timeframe: 'Aug 2025',
     domain: 'Biomedical Vision',
@@ -177,6 +182,62 @@ export const PROJECTS_DATA: ProjectCaseStudy[] = [
       "Custom deep learning object detection and instance segmentation pipeline trained using Meta's Detectron2 framework on a blood cell dataset.",
     stack: ['Python', 'PyTorch', 'Detectron2', 'Computer Vision'],
     sortOrder: 5,
+  },
+  {
+    slug: 'taskflow',
+    indexLabel: '06 / 09',
+    title: 'TaskFlow',
+    timeframe: 'Dec 2026',
+    domain: 'Mobile / AI Productivity',
+    hook: 'Offline-first React Native & Expo task, habit, and focus manager with adaptive prioritization, online preference learning, and voice control.',
+    problem:
+      'Static to-do lists ignore biological energy rhythms, changing user habits, and hands-free capture when working offline.',
+    architecture:
+      'TypeScript prioritization engine scoring urgency, chronotype energy alignment, and context tags alongside an online EMA weight learner, local NLP parsing (chrono-node & compromise), optional Groq/OpenAI planning, and Porcupine wake-word listening.',
+    stack: ['TypeScript', 'React Native', 'Expo', 'Local NLP', 'Porcupine'],
+    sortOrder: 6,
+  },
+  {
+    slug: 'asana-ai',
+    indexLabel: '07 / 09',
+    title: 'Asana AI',
+    timeframe: 'Jul 2026',
+    domain: 'Computer Vision / Coaching',
+    hook: 'Real-time yoga posture coaching pairing a React frontend with a FastAPI & MediaPipe pose-tracking engine over WebSockets.',
+    problem:
+      'Self-guided yoga practice lacks live joint-alignment feedback, while naive threshold alerts stutter or trigger false warnings under varied camera framing.',
+    architecture:
+      'React (Vite) client streaming webcam frames over WebSockets to a FastAPI + MediaPipe landmark pipeline, with visibility tolerance boundaries and debounced state-based voice alignment cues across 12 classic asanas.',
+    stack: ['TypeScript', 'React', 'FastAPI', 'MediaPipe', 'WebSockets'],
+    sortOrder: 7,
+  },
+  {
+    slug: 'spectravision',
+    indexLabel: '08 / 09',
+    title: 'SpectraVision',
+    timeframe: 'Apr 2026',
+    domain: 'Geospatial Vision',
+    hook: 'Geospatial vision pipeline converting raw 12-bit Sentinel-2 satellite bands into six environmental indices and terrain segmentations.',
+    problem:
+      'Raw multispectral bands require radiometric normalization and multi-band index math before vegetation stress, water bodies, and urban footprints become legible.',
+    architecture:
+      'Python geospatial pipeline using Rasterio and GeoPandas for percentile-stretched Sentinel-2 ingestion, computing NDVI, NDWI, MNDWI, SAVI, NDBI, and ARVI paired with OpenCV Canny edge and forest-boundary segmentation.',
+    stack: ['Python', 'Rasterio', 'GeoPandas', 'OpenCV', 'Sentinel-2'],
+    sortOrder: 8,
+  },
+  {
+    slug: 'movie-recommendation',
+    indexLabel: '09 / 09',
+    title: 'Movie Recommendation System',
+    timeframe: 'Dec 2026',
+    domain: 'Machine Learning',
+    hook: 'Similarity-based movie recommendation engine built on precomputed movie, user, history, and similarity artifacts.',
+    problem:
+      'Surfacing relevant titles across large catalogs requires fast similarity lookup grounded in user watch history and item features.',
+    architecture:
+      'Python and Jupyter Notebook recommendation pipeline backed by serialized movie metadata, user profiles, watch history, and precomputed similarity matrices.',
+    stack: ['Python', 'Jupyter Notebook', 'Similarity Matrix'],
+    sortOrder: 9,
   },
 ];
 
