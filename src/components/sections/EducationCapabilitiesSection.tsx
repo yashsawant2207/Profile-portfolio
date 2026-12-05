@@ -8,28 +8,68 @@ import { usePortfolio, type ThemeMode } from '@/context/PortfolioContext';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const SKILL_RELATIONS: Record<string, string> = {
-  'Deep Learning':
-    'SHADAJ (PYTORCH DDSP) · CELLULAR SEGMENTATION (DETECTRON2)',
-  LLMs: 'LAWSHIFT (QWEN2.5, INLEGALBERT)',
-  'Fine-Tuning': 'LAWSHIFT · SHADAJ NEURAL PERFORMER',
-  RAG: 'LAWSHIFT STATUTORY RETRIEVAL',
-  'Data Analytics':
-    'ORBITAL (ARROW / PARQUET) · RAXAR GLACIER ANALYSIS · MATHWORKS MATLAB',
-  Detectron2: 'CELLULAR SEGMENTATION (BLOOD CELL INSTANCE SEGMENTATION)',
-  'Multispectral Satellite Image Processing':
-    'AVANI · RAXAR (SINE, IIT BOMBAY)',
-  SAR: 'AVANI · RAXAR (SINE, IIT BOMBAY) · IITB SAR CERT',
-  'Biomedical Imaging': 'CELLULAR SEGMENTATION (BLOOD CELL MICROSCOPY)',
-  Python:
-    'SHADAJ · LAWSHIFT · ORBITAL (FASTAPI & SGP4) · AVANI · CELLULAR SEGMENTATION',
-  SQL: 'ORBITAL (SQLALCHEMY & ALEMBIC) · RAJYOG HEALTH AND FITNESS',
-  MATLAB: 'MATHWORKS DATA PROCESSING & IMAGE PROCESSING ONRAMP',
-  'React Native': 'RAJYOG HEALTH AND FITNESS (REAL-TIME YOGA POSTURE APP)',
-  Supabase: 'RAJYOG HEALTH AND FITNESS (BACKEND STATE & WORKFLOWS)',
-  'Web Technologies': 'ORBITAL (REACT, THREE.JS & FASTAPI) · FULL-STACK NEXT.JS',
-  'Robotic Process Automation (RPA)':
-    'B.TECH IT MINOR IN ROBOTICS · IEEE WORKFLOW AUTOMATION',
+interface SkillRelationItem {
+  name: string;
+  context?: string;
+}
+
+const SKILL_RELATIONS: Record<string, SkillRelationItem[]> = {
+  'Deep Learning': [
+    { name: 'SHADAJ', context: 'PyTorch DDSP' },
+    { name: 'Cellular Segmentation', context: 'Detectron2' },
+  ],
+  LLMs: [{ name: 'LawShift', context: 'Qwen2.5, InLegalBERT' }],
+  'Fine-Tuning': [
+    { name: 'LawShift', context: 'Statutory Mapping' },
+    { name: 'SHADAJ', context: 'Neural Performer' },
+  ],
+  RAG: [{ name: 'LawShift', context: 'Statutory Retrieval' }],
+  'Data Analytics': [
+    { name: 'ORBITAL', context: 'Arrow / Parquet' },
+    { name: 'RAXAR', context: 'Glacier Analysis' },
+    { name: 'MathWorks', context: 'MATLAB' },
+  ],
+  Detectron2: [
+    { name: 'Cellular Segmentation', context: 'Blood Cell Instance Segmentation' },
+  ],
+  'Multispectral Satellite Image Processing': [
+    { name: 'AVANI', context: 'Satellite Imagery' },
+    { name: 'RAXAR', context: 'SINE, IIT Bombay' },
+  ],
+  SAR: [
+    { name: 'AVANI', context: 'Remote Sensing' },
+    { name: 'RAXAR', context: 'SINE, IIT Bombay' },
+    { name: 'IIT Bombay', context: 'SAR Certification' },
+  ],
+  'Biomedical Imaging': [
+    { name: 'Cellular Segmentation', context: 'Blood Cell Microscopy' },
+  ],
+  Python: [
+    { name: 'SHADAJ · LawShift · AVANI' },
+    { name: 'ORBITAL', context: 'FastAPI & SGP4' },
+    { name: 'Cellular Segmentation' },
+  ],
+  SQL: [
+    { name: 'ORBITAL', context: 'SQLAlchemy & Alembic' },
+    { name: 'Rajyog Health and Fitness' },
+  ],
+  MATLAB: [
+    { name: 'MathWorks', context: 'Data Processing & Image Processing Onramp' },
+  ],
+  'React Native': [
+    { name: 'Rajyog Health and Fitness', context: 'Real-Time Yoga Posture App' },
+  ],
+  Supabase: [
+    { name: 'Rajyog Health and Fitness', context: 'Backend State & Workflows' },
+  ],
+  'Web Technologies': [
+    { name: 'ORBITAL', context: 'React, Three.js & FastAPI' },
+    { name: 'Full-Stack Next.js' },
+  ],
+  'Robotic Process Automation (RPA)': [
+    { name: 'B.Tech IT', context: 'Minor in Robotics' },
+    { name: 'IEEE', context: 'Workflow Automation' },
+  ],
 };
 
 interface ConstellationNode {
@@ -293,6 +333,22 @@ export function EducationCapabilitiesSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const { theme, reducedMotion } = usePortfolio();
   const [hoveredSkill, setHoveredSkill] = useState<string | null>(null);
+  const [cardShiftX, setCardShiftX] = useState(0);
+
+  const activateSkill = (skill: string, el: HTMLButtonElement) => {
+    setHoveredSkill(skill);
+    const rect = el.getBoundingClientRect();
+    const cardHalfWidth = 148;
+    const margin = 16;
+    const center = rect.left + rect.width * 0.5;
+    let shift = 0;
+    if (center - cardHalfWidth < margin) {
+      shift = margin - (center - cardHalfWidth);
+    } else if (center + cardHalfWidth > window.innerWidth - margin) {
+      shift = window.innerWidth - margin - (center + cardHalfWidth);
+    }
+    setCardShiftX(shift);
+  };
 
   useEffect(() => {
     if (reducedMotion || !sectionRef.current) return;
@@ -316,10 +372,6 @@ export function EducationCapabilitiesSection() {
 
     return () => ctx.revert();
   }, [reducedMotion]);
-
-  const activeRelation = hoveredSkill
-    ? SKILL_RELATIONS[hoveredSkill] ?? null
-    : null;
 
   return (
     <section
@@ -440,47 +492,83 @@ export function EducationCapabilitiesSection() {
                               ·
                             </span>
                           )}
-                          <button
-                            type="button"
-                            onMouseEnter={() => setHoveredSkill(item)}
-                            onMouseLeave={() => setHoveredSkill(null)}
-                            onFocus={() => setHoveredSkill(item)}
-                            onBlur={() => setHoveredSkill(null)}
-                            className={`text-left transition-all duration-200 focus:outline-none ${
-                              isHovered
-                                ? 'text-signal underline decoration-signal/60 underline-offset-4'
-                                : isDimmed
-                                  ? 'text-ink-secondary opacity-35'
-                                  : 'text-ink-primary/85 hover:text-signal'
-                            }`}
-                          >
-                            {item}
-                          </button>
+                          <span className="relative inline-block">
+                            {isHovered && SKILL_RELATIONS[item] && (
+                              <div
+                                role="tooltip"
+                                style={{
+                                  transform: `translateX(calc(-50% + ${cardShiftX}px))`,
+                                }}
+                                className="pointer-events-none absolute left-1/2 bottom-full mb-3 z-30 w-[280px] sm:w-[296px] rounded-lg bg-paper text-ink-dark border border-dark-hairline shadow-[0_14px_34px_rgba(0,0,0,0.22)] p-3.5 text-left"
+                              >
+                                <div className="flex items-center justify-between gap-2 pb-2 mb-2 border-b border-dark-hairline">
+                                  <span className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.12em] uppercase text-signal">
+                                    <span
+                                      aria-hidden="true"
+                                      className="inline-block w-1.5 h-1.5 rounded-full bg-signal"
+                                    />
+                                    Related Work
+                                  </span>
+                                  <span className="font-mono text-[10px] text-ink-muted truncate max-w-[130px]">
+                                    {group.label}
+                                  </span>
+                                </div>
+
+                                <ul className="space-y-1.5">
+                                  {SKILL_RELATIONS[item].map((rel) => (
+                                    <li
+                                      key={`${rel.name}-${rel.context ?? ''}`}
+                                      className="font-sans text-[12.5px] leading-[1.4] text-ink-dark"
+                                    >
+                                      <span className="font-semibold">
+                                        {rel.name}
+                                      </span>
+                                      {rel.context && (
+                                        <span className="text-ink-muted">
+                                          {' '}
+                                          — {rel.context}
+                                        </span>
+                                      )}
+                                    </li>
+                                  ))}
+                                </ul>
+
+                                <span
+                                  aria-hidden="true"
+                                  style={{
+                                    transform: `translateX(calc(-50% - ${cardShiftX}px)) rotate(45deg)`,
+                                  }}
+                                  className="absolute left-1/2 -bottom-[5px] w-2.5 h-2.5 bg-paper border-r border-b border-dark-hairline"
+                                />
+                              </div>
+                            )}
+                            <button
+                              type="button"
+                              onMouseEnter={(e) =>
+                                activateSkill(item, e.currentTarget)
+                              }
+                              onMouseLeave={() => setHoveredSkill(null)}
+                              onFocus={(e) =>
+                                activateSkill(item, e.currentTarget)
+                              }
+                              onBlur={() => setHoveredSkill(null)}
+                              className={`text-left transition-all duration-200 focus:outline-none ${
+                                isHovered
+                                  ? 'text-signal underline decoration-signal/60 underline-offset-4'
+                                  : isDimmed
+                                    ? 'text-ink-secondary opacity-35'
+                                    : 'text-ink-primary/85 hover:text-signal'
+                              }`}
+                            >
+                              {item}
+                            </button>
+                          </span>
                         </React.Fragment>
                       );
                     })}
                   </div>
                 </div>
               ))}
-            </div>
-
-            {/* Single-line Live Cross-Reference Readout */}
-            <div className="pt-5 flex items-center gap-3 font-mono text-[11px] tracking-[0.08em] uppercase min-h-[2.25rem]">
-              <span
-                aria-hidden="true"
-                className={`inline-block w-1.5 h-1.5 rounded-full shrink-0 transition-colors ${
-                  activeRelation ? 'bg-signal' : 'bg-ink-secondary/50'
-                }`}
-              />
-              {activeRelation ? (
-                <p className="text-ink-primary truncate">
-                  <span className="text-signal">RELATED:</span> {activeRelation}
-                </p>
-              ) : (
-                <p className="text-ink-secondary truncate">
-                  HOVER OR FOCUS A DISCIPLINE TO INSPECT RELATED WORK
-                </p>
-              )}
             </div>
           </div>
         </div>
