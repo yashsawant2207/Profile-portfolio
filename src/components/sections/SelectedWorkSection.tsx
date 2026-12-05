@@ -278,7 +278,7 @@ export function SelectedWorkSection({ projects }: SelectedWorkSectionProps) {
             </a>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-5">
             {OTHER_GITHUB_PROJECTS.map((repo, idx) => (
               <a
                 key={repo.repo}
