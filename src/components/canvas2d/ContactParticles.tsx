@@ -13,18 +13,19 @@ interface Boid {
   vx: number;
   vy: number;
   radius: number;
-  alpha: number;
-  isAccent: boolean;
-  phase: number;
+  bucket: number;
   speedScale: number;
 }
 
-const BOID_COUNT = 320;
-const SEPARATION_RADIUS = 15;
-const ALIGNMENT_RADIUS = 58;
-const COHESION_RADIUS = 78;
+const BOID_COUNT = 1500;
+const SEPARATION_RADIUS = 14;
+const ALIGNMENT_RADIUS = 54;
+const COHESION_RADIUS = 72;
 const EVADE_RADIUS = 115;
 const EDGE_MARGIN = 26;
+
+const PRIMARY_ALPHAS = [0.22, 0.34, 0.46, 0.58];
+const ACCENT_ALPHAS = [0.45, 0.68];
 
 export function ContactParticles({ containerRef }: ContactParticlesProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -41,6 +42,10 @@ export function ContactParticles({ containerRef }: ContactParticlesProps) {
     let width = 0;
     let height = 0;
     let dpr = 1;
+    let cols = 1;
+    let rows = 1;
+    let gridHead = new Int32Array(1);
+    const boidNext = new Int32Array(BOID_COUNT);
     let boids: Boid[] = [];
     let rafId: number | null = null;
     let isVisible = false;
@@ -53,34 +58,37 @@ export function ContactParticles({ containerRef }: ContactParticlesProps) {
     };
 
     const seedBoids = (w: number, h: number) => {
-      // Seed 3 distinct migratory schools moving across different regions
+      // Seed 4 distinct migratory schools moving across different regions
       const schools = [
-        { cx: w * 0.22, cy: h * 0.34, angle: -0.22 },
-        { cx: w * 0.56, cy: h * 0.72, angle: 0.18 },
-        { cx: w * 0.82, cy: h * 0.26, angle: -0.12 },
+        { cx: w * 0.2, cy: h * 0.32, angle: -0.22 },
+        { cx: w * 0.52, cy: h * 0.72, angle: 0.18 },
+        { cx: w * 0.8, cy: h * 0.28, angle: -0.14 },
+        { cx: w * 0.36, cy: h * 0.52, angle: 0.12 },
       ];
 
       boids = Array.from({ length: BOID_COUNT }, (_, i) => {
         const school = schools[i % schools.length];
         const spreadAngle = Math.random() * Math.PI * 2;
-        const spreadDist = Math.pow(Math.random(), 0.7) * Math.min(w, h) * 0.16;
+        const spreadDist = Math.pow(Math.random(), 0.65) * Math.min(w, h) * 0.22;
         const x =
-          ((school.cx + Math.cos(spreadAngle) * spreadDist * 1.45) % w + w) % w;
+          ((school.cx + Math.cos(spreadAngle) * spreadDist * 1.55) % w + w) % w;
         const y =
-          ((school.cy + Math.sin(spreadAngle) * spreadDist * 0.85) % h + h) % h;
+          ((school.cy + Math.sin(spreadAngle) * spreadDist * 0.9) % h + h) % h;
 
         const speed = 0.85 + Math.random() * 0.55;
         const heading = school.angle + (Math.random() - 0.5) * 0.35;
+        const isAccent = i % 10 === 2;
+        const bucket = isAccent
+          ? 4 + (i % ACCENT_ALPHAS.length)
+          : i % PRIMARY_ALPHAS.length;
 
         return {
           x,
           y,
           vx: Math.cos(heading) * speed,
           vy: Math.sin(heading) * speed,
-          radius: i % 5 === 0 ? 3.5 : i % 2 === 0 ? 2.65 : 1.95,
-          alpha: 0.24 + Math.random() * 0.34,
-          isAccent: i % 9 === 2,
-          phase: Math.random() * Math.PI * 2,
+          radius: i % 6 === 0 ? 3.3 : i % 2 === 0 ? 2.5 : 1.85,
+          bucket,
           speedScale: 0.85 + Math.random() * 0.35,
         };
       });
@@ -98,28 +106,40 @@ export function ContactParticles({ containerRef }: ContactParticlesProps) {
       canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
+      cols = Math.max(1, Math.ceil((width + EDGE_MARGIN * 2) / COHESION_RADIUS));
+      rows = Math.max(1, Math.ceil((height + EDGE_MARGIN * 2) / COHESION_RADIUS));
+      gridHead = new Int32Array(cols * rows);
+
       seedBoids(width, height);
     };
 
     const isLight = theme === 'light';
     const primaryRgb = isLight ? '18, 18, 20' : '242, 240, 235';
     const accentRgb = '217, 93, 57';
+    const bucketStyles = [
+      ...PRIMARY_ALPHAS.map((a) => `rgba(${primaryRgb}, ${a})`),
+      ...ACCENT_ALPHAS.map((a) => `rgba(${accentRgb}, ${a})`),
+    ];
 
-    const drawBoid = (b: Boid) => {
-      ctx.fillStyle = b.isAccent
-        ? `rgba(${accentRgb}, ${Math.min(b.alpha + 0.14, 0.72)})`
-        : `rgba(${primaryRgb}, ${b.alpha})`;
-      ctx.beginPath();
-      ctx.arc(b.x, b.y, b.radius, 0, Math.PI * 2);
-      ctx.fill();
-    };
-
-    const drawStatic = () => {
+    const renderBoids = () => {
       ctx.clearRect(0, 0, width, height);
-      for (let i = 0; i < boids.length; i++) {
-        drawBoid(boids[i]);
+      for (let bIdx = 0; bIdx < bucketStyles.length; bIdx++) {
+        ctx.fillStyle = bucketStyles[bIdx];
+        ctx.beginPath();
+        for (let i = 0; i < boids.length; i++) {
+          const b = boids[i];
+          if (b.bucket !== bIdx) continue;
+          ctx.moveTo(b.x + b.radius, b.y);
+          ctx.arc(b.x, b.y, b.radius, 0, Math.PI * 2);
+        }
+        ctx.fill();
       }
     };
+
+    const sepSqLimit = SEPARATION_RADIUS * SEPARATION_RADIUS;
+    const alignSqLimit = ALIGNMENT_RADIUS * ALIGNMENT_RADIUS;
+    const cohSqLimit = COHESION_RADIUS * COHESION_RADIUS;
+    const evadeSqLimit = EVADE_RADIUS * EVADE_RADIUS;
 
     const step = (timeMs: number) => {
       if (!isVisible || document.visibilityState !== 'visible') {
@@ -133,7 +153,22 @@ export function ContactParticles({ containerRef }: ContactParticlesProps) {
       lastTimeMs = timeMs;
       const t = timeMs * 0.001;
 
-      ctx.clearRect(0, 0, width, height);
+      // Rebuild spatial hash grid in O(N) with zero allocations
+      gridHead.fill(-1);
+      for (let i = 0; i < boids.length; i++) {
+        const b = boids[i];
+        const cx = Math.min(
+          cols - 1,
+          Math.max(0, Math.floor((b.x + EDGE_MARGIN) / COHESION_RADIUS))
+        );
+        const cy = Math.min(
+          rows - 1,
+          Math.max(0, Math.floor((b.y + EDGE_MARGIN) / COHESION_RADIUS))
+        );
+        const cell = cy * cols + cx;
+        boidNext[i] = gridHead[cell];
+        gridHead[cell] = i;
+      }
 
       for (let i = 0; i < boids.length; i++) {
         const b = boids[i];
@@ -147,49 +182,68 @@ export function ContactParticles({ containerRef }: ContactParticlesProps) {
         let alignCount = 0;
         let cohCount = 0;
 
-        for (let j = 0; j < boids.length; j++) {
-          if (i === j) continue;
-          const other = boids[j];
-          const dx = other.x - b.x;
-          const dy = other.y - b.y;
-          const distSq = dx * dx + dy * dy;
+        const cx = Math.min(
+          cols - 1,
+          Math.max(0, Math.floor((b.x + EDGE_MARGIN) / COHESION_RADIUS))
+        );
+        const cy = Math.min(
+          rows - 1,
+          Math.max(0, Math.floor((b.y + EDGE_MARGIN) / COHESION_RADIUS))
+        );
 
-          if (distSq <= 0.0001 || distSq > COHESION_RADIUS * COHESION_RADIUS) {
-            continue;
+        const minY = Math.max(0, cy - 1);
+        const maxY = Math.min(rows - 1, cy + 1);
+        const minX = Math.max(0, cx - 1);
+        const maxX = Math.min(cols - 1, cx + 1);
+
+        for (let nyCell = minY; nyCell <= maxY; nyCell++) {
+          const rowOffset = nyCell * cols;
+          for (let nxCell = minX; nxCell <= maxX; nxCell++) {
+            let j = gridHead[rowOffset + nxCell];
+            while (j !== -1) {
+              if (j !== i) {
+                const other = boids[j];
+                const dx = other.x - b.x;
+                const dy = other.y - b.y;
+                const distSq = dx * dx + dy * dy;
+
+                if (distSq > 0.0001 && distSq <= cohSqLimit) {
+                  if (distSq < sepSqLimit) {
+                    const dist = Math.sqrt(distSq);
+                    const push = (SEPARATION_RADIUS - dist) / SEPARATION_RADIUS;
+                    sepX -= (dx / dist) * push;
+                    sepY -= (dy / dist) * push;
+                  }
+
+                  if (distSq < alignSqLimit) {
+                    alignX += other.vx;
+                    alignY += other.vy;
+                    alignCount++;
+                  }
+
+                  cohX += other.x;
+                  cohY += other.y;
+                  cohCount++;
+                }
+              }
+              j = boidNext[j];
+            }
           }
-
-          const dist = Math.sqrt(distSq);
-
-          if (dist < SEPARATION_RADIUS) {
-            const push = (SEPARATION_RADIUS - dist) / SEPARATION_RADIUS;
-            sepX -= (dx / dist) * push;
-            sepY -= (dy / dist) * push;
-          }
-
-          if (dist < ALIGNMENT_RADIUS) {
-            alignX += other.vx;
-            alignY += other.vy;
-            alignCount++;
-          }
-
-          cohX += other.x;
-          cohY += other.y;
-          cohCount++;
         }
 
-        let ax = sepX * 0.055;
-        let ay = sepY * 0.055;
+        let ax = sepX * 0.048;
+        let ay = sepY * 0.048;
 
         if (alignCount > 0) {
-          ax += (alignX / alignCount - b.vx) * 0.045;
-          ay += (alignY / alignCount - b.vy) * 0.045;
+          ax += (alignX / alignCount - b.vx) * 0.042;
+          ay += (alignY / alignCount - b.vy) * 0.042;
         }
 
         if (cohCount > 0) {
-          const cx = cohX / cohCount - b.x;
-          const cy = cohY / cohCount - b.y;
-          ax += cx * 0.0014;
-          ay += cy * 0.0014;
+          const targetX = cohX / cohCount - b.x;
+          const targetY = cohY / cohCount - b.y;
+          ax += targetX * 0.0013;
+          ay += targetY * 0.0013;
         }
 
         // Smooth regional migratory current guiding schools across the canvas
@@ -201,17 +255,17 @@ export function ContactParticles({ containerRef }: ContactParticlesProps) {
         const currentVx = Math.cos(currentAngle) * 1.15 * b.speedScale;
         const currentVy = Math.sin(currentAngle) * 1.15 * b.speedScale;
 
-        ax += (currentVx - b.vx) * 0.018;
-        ay += (currentVy - b.vy) * 0.018;
+        ax += (currentVx - b.vx) * 0.02;
+        ay += (currentVy - b.vy) * 0.02;
 
         // Gentle cursor avoidance so schools part smoothly around the pointer
         if (pointer.active) {
           const dx = b.x - pointer.x;
           const dy = b.y - pointer.y;
           const distSq = dx * dx + dy * dy;
-          if (distSq < EVADE_RADIUS * EVADE_RADIUS && distSq > 0.001) {
+          if (distSq < evadeSqLimit && distSq > 0.001) {
             const dist = Math.sqrt(distSq);
-            const evade = (1 - dist / EVADE_RADIUS) * 0.24;
+            const evade = (1 - dist / EVADE_RADIUS) * 0.26;
             ax += (dx / dist) * evade;
             ay += (dy / dist) * evade;
           }
@@ -220,7 +274,6 @@ export function ContactParticles({ containerRef }: ContactParticlesProps) {
         b.vx += ax * dtScale;
         b.vy += ay * dtScale;
 
-        // Clamp speed to keep movement fluid and unhurried
         const speed = Math.hypot(b.vx, b.vy);
         const minSpeed = 0.65 * b.speedScale;
         const maxSpeed = 1.65 * b.speedScale;
@@ -235,22 +288,20 @@ export function ContactParticles({ containerRef }: ContactParticlesProps) {
         b.x += b.vx * dtScale;
         b.y += b.vy * dtScale;
 
-        // Wrap across container bounds so schools continuously travel from one region to another
         if (b.x > width + EDGE_MARGIN) b.x = -EDGE_MARGIN;
         else if (b.x < -EDGE_MARGIN) b.x = width + EDGE_MARGIN;
 
         if (b.y > height + EDGE_MARGIN) b.y = -EDGE_MARGIN;
         else if (b.y < -EDGE_MARGIN) b.y = height + EDGE_MARGIN;
-
-        drawBoid(b);
       }
 
+      renderBoids();
       rafId = window.requestAnimationFrame(step);
     };
 
     const startLoop = () => {
       if (reducedMotion) {
-        drawStatic();
+        renderBoids();
         return;
       }
       if (
@@ -285,7 +336,7 @@ export function ContactParticles({ containerRef }: ContactParticlesProps) {
 
     const resizeObserver = new ResizeObserver(() => {
       resize();
-      if (reducedMotion) drawStatic();
+      if (reducedMotion) renderBoids();
     });
 
     const intersectionObserver = new IntersectionObserver(
@@ -309,7 +360,7 @@ export function ContactParticles({ containerRef }: ContactParticlesProps) {
     document.addEventListener('visibilitychange', onVisibilityChange);
 
     if (reducedMotion) {
-      drawStatic();
+      renderBoids();
     }
 
     return () => {
