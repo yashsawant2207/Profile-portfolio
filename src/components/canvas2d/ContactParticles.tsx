@@ -87,7 +87,7 @@ export function ContactParticles({ containerRef }: ContactParticlesProps) {
           y,
           vx: Math.cos(heading) * speed,
           vy: Math.sin(heading) * speed,
-          radius: i % 6 === 0 ? 3.3 : i % 2 === 0 ? 2.5 : 1.85,
+          radius: i % 6 === 0 ? 1.65 : i % 2 === 0 ? 1.25 : 0.925,
           bucket,
           speedScale: 0.85 + Math.random() * 0.35,
         };
