@@ -141,9 +141,15 @@ export function ExperienceSection({ experiences }: ExperienceSectionProps) {
                 data-ledger-row
                 className="group grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 py-10 sm:py-12 items-center"
               >
-                {/* Borderless, full-bleed atmospheric visual blending smoothly into #0B0B0C */}
+                {/* Atmospheric blend in dark mode; crisp gallery-framed print in light mode */}
                 <div className="lg:col-span-3">
-                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[10px] bg-obsidian">
+                  <div
+                    className={`relative aspect-[16/10] w-full overflow-hidden rounded-[10px] ${
+                      theme === 'light'
+                        ? 'bg-elevated border border-dark-hairline shadow-[0_8px_24px_rgba(18,18,20,0.08)]'
+                        : 'bg-obsidian'
+                    }`}
+                  >
                     <div
                       data-exp-parallax
                       className="w-full h-[116%] -mt-[8%] will-change-transform"
@@ -155,16 +161,16 @@ export function ExperienceSection({ experiences }: ExperienceSectionProps) {
                         className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                       />
                     </div>
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0"
-                      style={{
-                        background:
-                          theme === 'light'
-                            ? 'radial-gradient(ellipse 84% 84% at 50% 50%, transparent 48%, rgba(244, 243, 239, 0.88) 100%), linear-gradient(to bottom, rgba(244, 243, 239, 0.62) 0%, transparent 18%, transparent 82%, rgba(244, 243, 239, 0.68) 100%)'
-                            : 'radial-gradient(ellipse 82% 82% at 50% 50%, transparent 40%, rgba(11, 11, 12, 0.94) 100%), linear-gradient(to bottom, rgba(11, 11, 12, 0.72) 0%, transparent 18%, transparent 82%, rgba(11, 11, 12, 0.78) 100%)',
-                      }}
-                    />
+                    {theme !== 'light' && (
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0"
+                        style={{
+                          background:
+                            'radial-gradient(ellipse 82% 82% at 50% 50%, transparent 40%, rgba(11, 11, 12, 0.94) 100%), linear-gradient(to bottom, rgba(11, 11, 12, 0.72) 0%, transparent 18%, transparent 82%, rgba(11, 11, 12, 0.78) 100%)',
+                        }}
+                      />
+                    )}
                   </div>
                 </div>
 
