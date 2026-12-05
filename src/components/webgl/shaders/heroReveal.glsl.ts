@@ -108,13 +108,13 @@ export const HERO_REVEAL_FRAGMENT = /* glsl */ `
     float rippleShade = clamp(speed * 0.3 + density * 0.05 + cursorCore * 0.06, 0.0, 0.14);
     color += mix(vec3(rippleShade * 0.22), vec3(-rippleShade * 0.12), uIsLight);
 
-    float lineStrength = mix(1.0, 0.72, uIsLight);
+    float lineStrength = mix(1.0, 1.25, uIsLight);
     color = mix(color, archivalInk, contourLine * reveal * 0.28 * lineStrength);
     color = mix(color, archivalInk, wavePrimary * reveal * 0.34 * lineStrength);
     color = mix(color, archivalInk, waveSecondary * clamp(density * 0.85 + cursorCore * 0.65 + rightBias * 0.6, 0.0, 1.0) * 0.22 * lineStrength);
 
     float ridgeAccent = contourLine * smoothstep(0.35, 0.95, speed + density * 0.45 + cursorCore * 0.55);
-    color = mix(color, terracotta, ridgeAccent * mix(0.45, 0.62, uIsLight));
+    color = mix(color, terracotta, ridgeAccent * mix(0.45, 0.74, uIsLight));
 
     float grain = (hash21(vUv * uResolution + fract(uTime * 17.0)) - 0.5) * 0.015;
     color += grain;
