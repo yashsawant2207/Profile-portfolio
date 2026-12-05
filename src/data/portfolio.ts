@@ -282,6 +282,28 @@ export const CONTACT_DATA = {
   headlineAccent: 'worth shipping.',
   email: 'sawantyash2207@gmail.com',
   phone: '+91 90821 02186',
-  githubUrl: process.env.NEXT_PUBLIC_GITHUB_URL || 'https://github.com',
-  linkedinUrl: process.env.NEXT_PUBLIC_LINKEDIN_URL || 'https://www.linkedin.com',
+  githubUrl:
+    process.env.NEXT_PUBLIC_GITHUB_URL || 'https://github.com/yashsawant2207/',
+  linkedinUrl:
+    process.env.NEXT_PUBLIC_LINKEDIN_URL ||
+    'https://www.linkedin.com/in/yash-sawant22',
+  socials: [
+    {
+      label: 'GitHub',
+      href:
+        process.env.NEXT_PUBLIC_GITHUB_URL || 'https://github.com/yashsawant2207/',
+    },
+    {
+      label: 'LinkedIn',
+      href:
+        process.env.NEXT_PUBLIC_LINKEDIN_URL ||
+        'https://www.linkedin.com/in/yash-sawant22',
+    },
+    {
+      label: 'Instagram',
+      href:
+        process.env.NEXT_PUBLIC_INSTAGRAM_URL ||
+        'https://www.instagram.com/__yash_sawant?lqvp=aXM3NXI3Y2V6Y3Mw',
+    },
+  ],
 } as const;

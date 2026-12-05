@@ -1,7 +1,9 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { CONTACT_DATA } from '@/data/portfolio';
+import { Magnetic } from '@/components/ui/Magnetic';
+import { usePortfolio } from '@/context/PortfolioContext';
 
 interface FormState {
   name: string;
@@ -20,6 +22,9 @@ const INITIAL_FORM: FormState = {
 };
 
 export function ContactSection() {
+  const { reducedMotion } = usePortfolio();
+  const formContainerRef = useRef<HTMLDivElement>(null);
+  const messageRef = useRef<HTMLTextAreaElement>(null);
   const [form, setForm] = useState<FormState>(INITIAL_FORM);
   const [copied, setCopied] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -28,6 +33,21 @@ export function ContactSection() {
     text: string;
   } | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string[]>>({});
+
+  const handleSendResearchNote = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    formContainerRef.current?.scrollIntoView({
+      behavior: reducedMotion ? 'auto' : 'smooth',
+      block: 'center',
+    });
+
+    const textarea = messageRef.current;
+    if (!textarea) return;
+    textarea.focus({ preventScroll: true });
+    if (textarea.value.length > 0) {
+      textarea.select();
+    }
+  };
 
   const handleCopyEmail = async () => {
     try {
@@ -164,12 +184,42 @@ export function ContactSection() {
                     LinkedIn ↗
                   </a>
                 </div>
+
+                <div className="pt-5 border-t border-hairline">
+                  <div className="flex flex-col sm:flex-row sm:items-baseline gap-x-6 gap-y-2.5">
+                    <span className="font-mono text-[10px] tracking-[0.12em] uppercase text-ink-secondary shrink-0">
+                      SOCIALS
+                    </span>
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[12px] tracking-[0.04em] text-ink-secondary">
+                      {CONTACT_DATA.socials.map((social, idx) => (
+                        <React.Fragment key={social.label}>
+                          {idx > 0 && <span aria-hidden="true">·</span>}
+                          <Magnetic>
+                            <a
+                              href={social.href}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center gap-1 hover:text-ink-primary transition-colors"
+                            >
+                              <span>{social.label}</span>
+                              <span aria-hidden="true">↗</span>
+                            </a>
+                          </Magnetic>
+                        </React.Fragment>
+                      ))}
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
 
             {/* Right Column: Flat Solid Off-White (#F6F5F0) Form Card */}
             <div className="lg:col-span-6">
-              <div className="rounded-xl bg-paper text-ink-dark p-6 sm:p-9 border border-dark-hairline">
+              <div
+                id="contact-form"
+                ref={formContainerRef}
+                className="rounded-xl bg-paper text-ink-dark p-6 sm:p-9 border border-dark-hairline"
+              >
                 <div className="pb-5 mb-6 border-b border-dark-hairline">
                   <h3 className="font-display font-bold text-xl text-ink-dark">
                     Send a message
@@ -282,6 +332,7 @@ export function ContactSection() {
                       Message *
                     </label>
                     <textarea
+                      ref={messageRef}
                       id="contact-message"
                       name="message"
                       required
@@ -325,6 +376,38 @@ export function ContactSection() {
                 </form>
               </div>
             </div>
+          </div>
+        </div>
+
+        {/* Dedicated "Open to Research" Tile on Obsidian Ground */}
+        <div className="mt-4 sm:mt-5 rounded-xl border border-hairline bg-[#0F1115] px-6 py-5 sm:px-10 sm:py-6 lg:px-14 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 lg:gap-8">
+          <div className="min-w-0 space-y-1.5">
+            <div className="flex items-center gap-2.5">
+              <span
+                aria-hidden="true"
+                className="inline-block w-2 h-2 rounded-full bg-signal shrink-0"
+              />
+              <span className="font-mono text-[11px] tracking-[0.12em] uppercase text-ink-primary">
+                OPEN TO RESEARCH
+              </span>
+            </div>
+            <p className="font-sans text-[13px] sm:text-[14px] leading-[1.55] text-ink-secondary">
+              Research assistantships, graduate &amp; lab collaborations in AI/ML,
+              NLP, Computer Vision, and Satellite Remote Sensing.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 shrink-0">
+            <span className="font-mono text-[11px] tracking-[0.1em] uppercase text-ink-secondary">
+              AI · NLP · VISION · SAR
+            </span>
+            <a
+              href="#contact-form"
+              onClick={handleSendResearchNote}
+              className="font-mono text-[12px] tracking-[0.04em] text-ink-primary hover:text-signal transition-colors whitespace-nowrap"
+            >
+              Send research note ↑
+            </a>
           </div>
         </div>
       </div>
