@@ -3,7 +3,7 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import type { ExperienceItem } from '@/data/portfolio';
+import { TEDX_VIDEO_URL, type ExperienceItem } from '@/data/portfolio';
 import { usePortfolio } from '@/context/PortfolioContext';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -18,6 +18,16 @@ function getExperienceImage(item: ExperienceItem): string {
   if (org.includes('rajyog')) return '/experience/rajyog.jpg';
   if (org.includes('tedx')) return '/experience/tedx.jpg';
   return '/experience/ieee.jpg';
+}
+
+function getExperienceLink(item: ExperienceItem): string | null {
+  if (
+    item.id === 'exp-tedx' ||
+    item.organization.toLowerCase().includes('tedx')
+  ) {
+    return TEDX_VIDEO_URL;
+  }
+  return null;
 }
 
 function formatTimeframe(timeframe: string): string {
@@ -135,6 +145,39 @@ export function ExperienceSection({ experiences }: ExperienceSectionProps) {
         <div className="divide-y divide-hairline border-b border-hairline">
           {experiences.map((item) => {
             const imgSrc = getExperienceImage(item);
+            const videoHref = getExperienceLink(item);
+            const imageFrame = (
+              <div
+                className={`relative aspect-[16/10] w-full overflow-hidden rounded-[10px] ${
+                  theme === 'light'
+                    ? 'bg-elevated border border-dark-hairline shadow-[0_8px_24px_rgba(18,18,20,0.08)]'
+                    : 'bg-obsidian'
+                }`}
+              >
+                <div
+                  data-exp-parallax
+                  className="w-full h-[116%] -mt-[8%] will-change-transform"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={imgSrc}
+                    alt={item.organization}
+                    className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                  />
+                </div>
+                {theme !== 'light' && (
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0"
+                    style={{
+                      background:
+                        'radial-gradient(ellipse 82% 82% at 50% 50%, transparent 40%, rgba(11, 11, 12, 0.94) 100%), linear-gradient(to bottom, rgba(11, 11, 12, 0.72) 0%, transparent 18%, transparent 82%, rgba(11, 11, 12, 0.78) 100%)',
+                    }}
+                  />
+                )}
+              </div>
+            );
+
             return (
               <article
                 key={item.id}
@@ -143,35 +186,19 @@ export function ExperienceSection({ experiences }: ExperienceSectionProps) {
               >
                 {/* Atmospheric blend in dark mode; crisp gallery-framed print in light mode */}
                 <div className="lg:col-span-3">
-                  <div
-                    className={`relative aspect-[16/10] w-full overflow-hidden rounded-[10px] ${
-                      theme === 'light'
-                        ? 'bg-elevated border border-dark-hairline shadow-[0_8px_24px_rgba(18,18,20,0.08)]'
-                        : 'bg-obsidian'
-                    }`}
-                  >
-                    <div
-                      data-exp-parallax
-                      className="w-full h-[116%] -mt-[8%] will-change-transform"
+                  {videoHref ? (
+                    <a
+                      href={videoHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Watch ${item.organization} on YouTube`}
+                      className="block"
                     >
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={imgSrc}
-                        alt={item.organization}
-                        className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                      />
-                    </div>
-                    {theme !== 'light' && (
-                      <div
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-0"
-                        style={{
-                          background:
-                            'radial-gradient(ellipse 82% 82% at 50% 50%, transparent 40%, rgba(11, 11, 12, 0.94) 100%), linear-gradient(to bottom, rgba(11, 11, 12, 0.72) 0%, transparent 18%, transparent 82%, rgba(11, 11, 12, 0.78) 100%)',
-                        }}
-                      />
-                    )}
-                  </div>
+                      {imageFrame}
+                    </a>
+                  ) : (
+                    imageFrame
+                  )}
                 </div>
 
                 {/* Date/Status + Title + Muted Role */}
@@ -194,6 +221,17 @@ export function ExperienceSection({ experiences }: ExperienceSectionProps) {
                   <p className="font-sans text-[15px] leading-[1.75] text-ink-primary/80">
                     {renderFormattedSummary(item.summary)}
                   </p>
+                  {videoHref && (
+                    <a
+                      href={videoHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-3 inline-flex items-center gap-1.5 font-mono text-[11px] tracking-[0.1em] uppercase text-signal hover:text-ink-primary transition-colors"
+                    >
+                      <span>Watch TEDx talk on YouTube</span>
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                  )}
                 </div>
               </article>
             );

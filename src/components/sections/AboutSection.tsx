@@ -5,6 +5,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { CurtainLink } from '@/components/layout/CurtainLink';
 import { usePortfolio } from '@/context/PortfolioContext';
+import { TEDX_VIDEO_URL } from '@/data/portfolio';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -130,7 +131,15 @@ export function AboutSection() {
               hybrid symbolic-grammar and PyTorch DDSP system trained on
               self-recorded flute and harmonium audio—which I demonstrated live
               on stage at{' '}
-              <strong className="font-semibold text-ink-dark">TEDx</strong>.
+              <a
+                href={TEDX_VIDEO_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-ink-dark underline decoration-signal/60 underline-offset-4 hover:text-signal transition-colors"
+              >
+                TEDx
+              </a>
+              .
               Outside engineering, I play competitive chess and read
               literature, poetry, and history.
             </p>

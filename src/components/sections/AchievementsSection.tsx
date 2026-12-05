@@ -7,6 +7,7 @@ import {
   ACHIEVEMENTS_DATA,
   EDUCATION_DATA,
   INTERESTS_DATA,
+  TEDX_VIDEO_URL,
 } from '@/data/portfolio';
 import { usePortfolio } from '@/context/PortfolioContext';
 
@@ -67,14 +68,20 @@ export function AchievementsSection() {
           <div className="lg:col-span-6 space-y-12">
             {/* 01 — TEDx Presenter (Portrait stage photo framed cleanly) */}
             <article className="group" data-ach-reveal>
-              <div className="relative aspect-[4/5] sm:aspect-[5/6] w-full overflow-hidden border border-hairline bg-elevated">
+              <a
+                href={TEDX_VIDEO_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Watch Yash Sawant TEDx presentation on YouTube"
+                className="block relative aspect-[4/5] sm:aspect-[5/6] w-full overflow-hidden border border-hairline bg-elevated"
+              >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/achievements/tedx-stage.jpg"
                   alt="Yash Sawant and Team Shadaj Pancham presenting live on the TEDx stage"
                   className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                 />
-              </div>
+              </a>
 
               <div className="mt-5">
                 <p className="font-mono text-[12px] tracking-[0.12em] text-signal">
@@ -92,6 +99,15 @@ export function AchievementsSection() {
                     {tedx.summary}
                   </p>
                 )}
+                <a
+                  href={TEDX_VIDEO_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3.5 inline-flex items-center gap-1.5 font-mono text-[11px] tracking-[0.1em] uppercase text-signal hover:text-ink-primary transition-colors"
+                >
+                  <span>Watch TEDx talk on YouTube</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
               </div>
             </article>
 

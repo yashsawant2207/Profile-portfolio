@@ -26,6 +26,8 @@ export interface CapabilityGroup {
   items: string[];
 }
 
+export const TEDX_VIDEO_URL = 'https://youtu.be/BM79zxVBxsc';
+
 export const HERO_DATA = {
   name: 'YASH SAWANT',
   headline: 'Engineer, Musician, Research Enthusiast, Thinker, Speaker',
