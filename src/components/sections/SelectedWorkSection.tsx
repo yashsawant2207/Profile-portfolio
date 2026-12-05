@@ -2,7 +2,11 @@
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { View } from '@react-three/drei';
-import { PROJECT_GITHUB_URLS, type ProjectCaseStudy } from '@/data/portfolio';
+import {
+  OTHER_GITHUB_PROJECTS,
+  PROJECT_GITHUB_URLS,
+  type ProjectCaseStudy,
+} from '@/data/portfolio';
 import { usePortfolio } from '@/context/PortfolioContext';
 import { CylinderCarouselScene } from '@/components/webgl/CylinderCarouselScene';
 
@@ -134,11 +138,12 @@ export function SelectedWorkSection({ projects }: SelectedWorkSectionProps) {
     : 'SHADAJ';
 
   return (
-    <section
-      id="work"
-      ref={sectionRef}
-      className="relative min-h-[calc(100svh-5rem)] flex flex-col justify-between pt-20 pb-8 sm:pt-24 sm:pb-10 overflow-hidden"
-    >
+    <>
+      <section
+        id="work"
+        ref={sectionRef}
+        className="relative min-h-[calc(100svh-5rem)] flex flex-col justify-between pt-20 pb-8 sm:pt-24 sm:pb-10 overflow-hidden"
+      >
       {/* Subtle warm gallery top spotlight behind the monumental serif title & 3D carousel */}
       <div
         aria-hidden="true"
@@ -245,5 +250,81 @@ export function SelectedWorkSection({ projects }: SelectedWorkSectionProps) {
         </div>
       </div>
     </section>
+
+      {/* Other Non-Portfolio GitHub Repositories */}
+      <section className="relative z-20 bg-obsidian border-t border-hairline py-20 sm:py-24">
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-10 border-b border-hairline">
+            <div>
+              <p className="font-mono text-[11px] tracking-[0.14em] uppercase text-signal mb-2">
+                GitHub Archive
+              </p>
+              <h2 className="font-display font-bold text-[clamp(1.85rem,3.4vw,2.8rem)] leading-[1.05] tracking-editorial text-ink-primary">
+                More{' '}
+                <span className="font-serif italic font-normal">
+                  Repositories &amp; Builds
+                </span>
+              </h2>
+            </div>
+
+            <a
+              href="https://github.com/yashsawant2207?tab=repositories"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 font-mono text-[11px] tracking-[0.1em] uppercase text-ink-secondary hover:text-signal transition-colors shrink-0"
+            >
+              <span>All repositories on GitHub</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {OTHER_GITHUB_PROJECTS.map((repo, idx) => (
+              <a
+                key={repo.repo}
+                href={repo.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex flex-col justify-between p-6 border border-hairline hover:border-signal transition-colors bg-obsidian"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-3 mb-4 font-mono text-[10px] tracking-[0.1em] uppercase">
+                    <span className="text-signal">
+                      {String(idx + 1).padStart(2, '0')} · {repo.domain}
+                    </span>
+                    <span className="text-ink-secondary">{repo.timeframe}</span>
+                  </div>
+
+                  <div className="flex items-start justify-between gap-3">
+                    <h3 className="font-display font-semibold text-xl text-ink-primary group-hover:text-signal transition-colors">
+                      {repo.name}
+                    </h3>
+                    <span
+                      aria-hidden="true"
+                      className="font-mono text-sm text-ink-secondary group-hover:text-signal group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0"
+                    >
+                      ↗
+                    </span>
+                  </div>
+
+                  <p className="mt-3 font-sans text-[13.5px] leading-[1.65] text-ink-secondary">
+                    {repo.description}
+                  </p>
+                </div>
+
+                <div className="mt-6 pt-4 border-t border-hairline flex items-center justify-between gap-3">
+                  <span className="font-mono text-[11px] tracking-[0.04em] text-ink-primary/80 truncate">
+                    {repo.stack.slice(0, 3).join(' · ')}
+                  </span>
+                  <span className="font-mono text-[10px] tracking-[0.08em] uppercase text-ink-secondary group-hover:text-signal transition-colors shrink-0">
+                    /{repo.repo}
+                  </span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

@@ -36,6 +36,89 @@ export const PROJECT_GITHUB_URLS: Record<string, string> = {
 export const RAJYOG_GITHUB_URL =
   'https://github.com/yashsawant2207/Asana-AI-main';
 
+export interface GitHubProjectItem {
+  name: string;
+  repo: string;
+  url: string;
+  timeframe: string;
+  domain: string;
+  description: string;
+  stack: string[];
+}
+
+export const OTHER_GITHUB_PROJECTS: GitHubProjectItem[] = [
+  {
+    name: 'TaskFlow',
+    repo: 'taskflow',
+    url: 'https://github.com/yashsawant2207/taskflow',
+    timeframe: 'Dec 2026',
+    domain: 'Mobile / AI Productivity',
+    description:
+      'Offline-first React Native & Expo task, habit, and focus manager combining multi-factor prioritization, online EMA preference learning, and a hybrid local/cloud voice assistant (JARVIS).',
+    stack: ['TypeScript', 'React Native', 'Expo', 'Local NLP', 'Porcupine'],
+  },
+  {
+    name: 'Asana AI',
+    repo: 'Asana-AI-main',
+    url: 'https://github.com/yashsawant2207/Asana-AI-main',
+    timeframe: 'Jul 2026',
+    domain: 'Computer Vision / Coaching',
+    description:
+      'Real-time yoga posture coaching app combining a React (Vite) frontend with a FastAPI and MediaPipe pose-tracking backend over WebSockets and voice alignment guidance.',
+    stack: ['TypeScript', 'React', 'FastAPI', 'MediaPipe', 'WebSockets'],
+  },
+  {
+    name: 'SpectraVision',
+    repo: 'SpectraVision',
+    url: 'https://github.com/yashsawant2207/SpectraVision',
+    timeframe: 'Apr 2026',
+    domain: 'Geospatial Vision',
+    description:
+      'Computer vision pipeline converting 12-bit Sentinel-2 multispectral satellite bands into six environmental indices (NDVI, NDWI, MNDWI, SAVI, NDBI, ARVI) with OpenCV edge and boundary segmentation.',
+    stack: ['Python', 'Rasterio', 'GeoPandas', 'OpenCV', 'Sentinel-2'],
+  },
+  {
+    name: 'Movie Recommendation System',
+    repo: 'movierecommendationsystem',
+    url: 'https://github.com/yashsawant2207/movierecommendationsystem',
+    timeframe: 'Dec 2026',
+    domain: 'Machine Learning',
+    description:
+      'Similarity-based movie recommendation engine with serialized movie, user, history, and similarity artifacts.',
+    stack: ['Python', 'Jupyter Notebook', 'Similarity Matrix'],
+  },
+  {
+    name: 'DL Experiments',
+    repo: 'DL-Experiments',
+    url: 'https://github.com/yashsawant2207/DL-Experiments',
+    timeframe: 'Jul – Sep 2026',
+    domain: 'Deep Learning / Data Pipelines',
+    description:
+      'Deep learning experiment notebooks alongside a leakage-free preprocessing pipeline for the 119,390-row Hotel Booking Demand dataset.',
+    stack: ['Jupyter Notebook', 'Deep Learning', 'Data Preprocessing'],
+  },
+  {
+    name: 'Botanic Heal',
+    repo: 'Botanic_Heal',
+    url: 'https://github.com/yashsawant2207/Botanic_Heal',
+    timeframe: 'Aug 2024',
+    domain: 'Web Platform',
+    description:
+      'Multi-discipline holistic medicine web portal covering Ayurveda, Homeopathy, Siddha, Unani, and Naturopathy with authentication pages.',
+    stack: ['HTML', 'CSS', 'JavaScript'],
+  },
+  {
+    name: 'Ayurveda BotanicHeal',
+    repo: 'Ayurveda_BotanicHeal',
+    url: 'https://github.com/yashsawant2207/Ayurveda_BotanicHeal',
+    timeframe: 'Aug 2024',
+    domain: 'Web Interface',
+    description:
+      'Dedicated responsive Ayurveda web module with custom styling and interactive client-side scripting.',
+    stack: ['HTML', 'CSS', 'JavaScript', 'Responsive UI'],
+  },
+];
+
 export const HERO_DATA = {
   name: 'YASH SAWANT',
   headline: 'Engineer, Musician, Research Enthusiast, Thinker, Speaker',
