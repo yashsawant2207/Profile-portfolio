@@ -32,7 +32,21 @@ const SKILL_RELATIONS: Record<string, string> = {
     'B.TECH IT MINOR IN ROBOTICS · IEEE WORKFLOW AUTOMATION',
 };
 
-function TopographicSignalCanvas({
+interface ConstellationNode {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  radius: number;
+  isAccent: boolean;
+  pulsePhase: number;
+}
+
+const NODE_COUNT = 68;
+const LINK_DISTANCE = 148;
+const CURSOR_LINK_DISTANCE = 175;
+
+function ConstellationFieldCanvas({
   sectionRef,
   reducedMotion,
   theme,
@@ -56,6 +70,30 @@ function TopographicSignalCanvas({
     let dpr = 1;
     let rafId: number | null = null;
     let isVisible = false;
+    let lastTimeMs = 0;
+    let nodes: ConstellationNode[] = [];
+
+    const pointer = {
+      x: -9999,
+      y: -9999,
+      active: false,
+    };
+
+    const seedNodes = (w: number, h: number) => {
+      nodes = Array.from({ length: NODE_COUNT }, (_, i) => {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 0.14 + Math.random() * 0.24;
+        return {
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          radius: i % 7 === 0 ? 2.6 : i % 3 === 0 ? 1.9 : 1.35,
+          isAccent: i % 8 === 1,
+          pulsePhase: Math.random() * Math.PI * 2,
+        };
+      });
+    };
 
     const resize = () => {
       const rect = container.getBoundingClientRect();
@@ -67,37 +105,137 @@ function TopographicSignalCanvas({
       canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      seedNodes(width, height);
     };
 
-    const drawFrame = (t: number) => {
-      ctx.clearRect(0, 0, width, height);
-      ctx.strokeStyle = theme === 'light' ? '#121214' : '#F2F0EB';
-      ctx.lineWidth = 1;
+    const isLight = theme === 'light';
+    const inkRgb = isLight ? '18, 18, 20' : '242, 240, 235';
+    const accentRgb = '217, 93, 57';
 
-      const bands = 14;
-      for (let i = 0; i < bands; i++) {
-        const baseY = (height / (bands + 1)) * (i + 1);
-        ctx.beginPath();
-        for (let x = 0; x <= width; x += 24) {
-          const nx = x / Math.max(width, 1);
-          const wave =
-            Math.sin(nx * 5.5 + t * 0.25 + i * 0.55) * 18 +
-            Math.cos(nx * 11.0 - t * 0.18 + i * 0.35) * 9;
-          const y = baseY + wave;
-          if (x === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
+    const drawFrame = (timeMs: number) => {
+      if (!isVisible && !reducedMotion) return;
+
+      const dtScale = lastTimeMs
+        ? Math.min((timeMs - lastTimeMs) / 16.667, 2.2)
+        : 1;
+      lastTimeMs = timeMs;
+      const t = timeMs * 0.001;
+
+      if (!reducedMotion) {
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          n.x += n.vx * dtScale;
+          n.y += n.vy * dtScale;
+
+          if (n.x < -12) n.x = width + 12;
+          else if (n.x > width + 12) n.x = -12;
+
+          if (n.y < -12) n.y = height + 12;
+          else if (n.y > height + 12) n.y = -12;
         }
-        ctx.stroke();
+      }
+
+      ctx.clearRect(0, 0, width, height);
+
+      // Subtle graph connections between nearby nodes
+      const linkSq = LINK_DISTANCE * LINK_DISTANCE;
+      ctx.lineWidth = 0.85;
+      for (let i = 0; i < nodes.length; i++) {
+        const a = nodes[i];
+        for (let j = i + 1; j < nodes.length; j++) {
+          const b = nodes[j];
+          const dx = b.x - a.x;
+          const dy = b.y - a.y;
+          const distSq = dx * dx + dy * dy;
+          if (distSq > linkSq) continue;
+
+          const falloff = 1 - Math.sqrt(distSq) / LINK_DISTANCE;
+          const isAccentEdge = a.isAccent || b.isAccent;
+          const baseAlpha = isLight ? 0.08 : 0.095;
+          ctx.strokeStyle = isAccentEdge
+            ? `rgba(${accentRgb}, ${(falloff * (isLight ? 0.14 : 0.16)).toFixed(3)})`
+            : `rgba(${inkRgb}, ${(falloff * baseAlpha).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.stroke();
+        }
+      }
+
+      // Interactive pointer proximity links
+      if (pointer.active && !reducedMotion) {
+        const cursorSq = CURSOR_LINK_DISTANCE * CURSOR_LINK_DISTANCE;
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          const dx = pointer.x - n.x;
+          const dy = pointer.y - n.y;
+          const distSq = dx * dx + dy * dy;
+          if (distSq > cursorSq) continue;
+
+          const falloff = 1 - Math.sqrt(distSq) / CURSOR_LINK_DISTANCE;
+          ctx.strokeStyle = `rgba(${accentRgb}, ${(falloff * 0.24).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.moveTo(n.x, n.y);
+          ctx.lineTo(pointer.x, pointer.y);
+          ctx.stroke();
+        }
+      }
+
+      // Render constellation nodes + faint orbital halos on accent nodes
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i];
+        const pulse = 0.8 + 0.2 * Math.sin(t * 1.4 + n.pulsePhase);
+        const nodeAlpha = n.isAccent
+          ? (isLight ? 0.34 : 0.42) * pulse
+          : (isLight ? 0.16 : 0.2) * pulse;
+
+        ctx.fillStyle = n.isAccent
+          ? `rgba(${accentRgb}, ${nodeAlpha.toFixed(3)})`
+          : `rgba(${inkRgb}, ${nodeAlpha.toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, n.radius, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (n.isAccent) {
+          ctx.strokeStyle = `rgba(${accentRgb}, ${(nodeAlpha * 0.45).toFixed(3)})`;
+          ctx.lineWidth = 0.8;
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.radius * 3.1, 0, Math.PI * 2);
+          ctx.stroke();
+        }
       }
     };
 
     const loop = (ms: number) => {
-      if (!isVisible) {
+      if (!isVisible || document.visibilityState !== 'visible') {
         rafId = null;
         return;
       }
-      drawFrame(ms * 0.001);
+      drawFrame(ms);
       rafId = window.requestAnimationFrame(loop);
+    };
+
+    const onPointerMove = (e: PointerEvent) => {
+      const rect = container.getBoundingClientRect();
+      pointer.x = e.clientX - rect.left;
+      pointer.y = e.clientY - rect.top;
+      pointer.active = true;
+    };
+
+    const onPointerLeave = () => {
+      pointer.active = false;
+    };
+
+    const onVisibilityChange = () => {
+      if (document.visibilityState === 'visible' && isVisible && !reducedMotion) {
+        if (rafId === null) {
+          lastTimeMs = 0;
+          rafId = window.requestAnimationFrame(loop);
+        }
+      } else if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
     };
 
     const ro = new ResizeObserver(() => {
@@ -111,7 +249,8 @@ function TopographicSignalCanvas({
         if (isVisible) {
           if (reducedMotion) {
             drawFrame(0);
-          } else if (rafId === null) {
+          } else if (rafId === null && document.visibilityState === 'visible') {
+            lastTimeMs = 0;
             rafId = window.requestAnimationFrame(loop);
           }
         } else if (rafId !== null) {
@@ -125,19 +264,25 @@ function TopographicSignalCanvas({
     resize();
     ro.observe(container);
     io.observe(container);
+    container.addEventListener('pointermove', onPointerMove, { passive: true });
+    container.addEventListener('pointerleave', onPointerLeave);
+    document.addEventListener('visibilitychange', onVisibilityChange);
     drawFrame(0);
 
     return () => {
       if (rafId !== null) window.cancelAnimationFrame(rafId);
       ro.disconnect();
       io.disconnect();
+      container.removeEventListener('pointermove', onPointerMove);
+      container.removeEventListener('pointerleave', onPointerLeave);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
     };
   }, [reducedMotion, sectionRef, theme]);
 
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 z-0 opacity-[0.06] overflow-hidden"
+      className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
     >
       <canvas ref={canvasRef} className="block w-full h-full" />
     </div>
@@ -182,7 +327,7 @@ export function EducationCapabilitiesSection() {
       ref={sectionRef}
       className="relative z-20 bg-obsidian text-ink-primary pt-28 pb-20 sm:pt-32 sm:pb-28 border-b border-hairline overflow-hidden"
     >
-      <TopographicSignalCanvas
+      <ConstellationFieldCanvas
         sectionRef={sectionRef}
         reducedMotion={reducedMotion}
         theme={theme}
