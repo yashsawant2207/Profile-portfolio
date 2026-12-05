@@ -24,8 +24,8 @@ const COHESION_RADIUS = 72;
 const EVADE_RADIUS = 115;
 const EDGE_MARGIN = 26;
 
-const PRIMARY_ALPHAS = [0.22, 0.34, 0.46, 0.58];
-const ACCENT_ALPHAS = [0.45, 0.68];
+const PRIMARY_ALPHAS = [0.11, 0.17, 0.24, 0.32];
+const ACCENT_ALPHAS = [0.24, 0.38];
 
 export function ContactParticles({ containerRef }: ContactParticlesProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
