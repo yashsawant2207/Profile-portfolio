@@ -38,9 +38,9 @@ const ARTWORK_PATHS: Record<string, string> = {
   orbital: '/projects/orbital.jpg',
   avani: '/projects/avani.jpg',
   'cellular-segmentation': '/projects/cellular.jpg',
-  taskflow: '/projects/taskflow.svg',
-  spectravision: '/projects/spectravision.svg',
-  'movie-recommendation': '/projects/movie-recommendation.svg',
+  taskflow: '/projects/taskflow.jpg',
+  spectravision: '/projects/spectravision.jpg',
+  'movie-recommendation': '/projects/movie-recommendation.jpg',
 };
 
 function drawFallbackArt(

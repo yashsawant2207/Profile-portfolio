@@ -45,19 +45,19 @@ const PROJECT_GALLERIES: Record<string, GallerySlide[]> = {
   ],
   taskflow: [
     {
-      src: '/projects/taskflow.svg',
+      src: '/projects/taskflow.jpg',
       caption: 'TaskFlow — Chronotype Priority & Voice Engine',
     },
   ],
   spectravision: [
     {
-      src: '/projects/spectravision.svg',
+      src: '/projects/spectravision.jpg',
       caption: 'SpectraVision — Sentinel-2 Multispectral Pipeline',
     },
   ],
   'movie-recommendation': [
     {
-      src: '/projects/movie-recommendation.svg',
+      src: '/projects/movie-recommendation.jpg',
       caption: 'Movie Recommendation System — Cosine Similarity Space',
     },
   ],
