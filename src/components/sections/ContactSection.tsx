@@ -138,7 +138,7 @@ export function ContactSection() {
       setForm(INITIAL_FORM);
       setStatusMessage({
         type: 'success',
-        text: 'Message received. Yash will reply via email.',
+        text: 'Message Received. We will get back to you soon via mail.',
       });
     } catch {
       setStatusMessage({

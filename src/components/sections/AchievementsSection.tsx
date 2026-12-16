@@ -18,6 +18,7 @@ export function AchievementsSection() {
   const { reducedMotion } = usePortfolio();
 
   const tedx = ACHIEVEMENTS_DATA.find((a) => a.id === 'ach-tedx');
+  const aavishkar = ACHIEVEMENTS_DATA.find((a) => a.id === 'ach-aavishkar');
   const hackathon = ACHIEVEMENTS_DATA.find((a) => a.id === 'ach-hackathons');
   const ieee = ACHIEVEMENTS_DATA.find((a) => a.id === 'ach-ieee');
   const cgpa = ACHIEVEMENTS_DATA.find((a) => a.id === 'ach-cgpa');
@@ -58,13 +59,13 @@ export function AchievementsSection() {
             Achievements
           </h1>
           <span className="font-mono text-[11px] tracking-[0.14em] uppercase text-signal">
-            01 — 05
+            01 — 06
           </span>
         </div>
 
         {/* Balanced 2-Column Editorial Photo Showcase */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          {/* Left Column: 01 TEDx Presenter + 04 Community Service */}
+          {/* Left Column: 01 TEDx Presenter + 04 IEEE + 05 Community Service */}
           <div className="lg:col-span-6 space-y-12">
             {/* 01 — TEDx Presenter (Portrait stage photo framed cleanly) */}
             <article className="group" data-ach-reveal>
@@ -111,8 +112,38 @@ export function AchievementsSection() {
               </div>
             </article>
 
-            {/* 04 — Community Service (Real Rotary beach cleanup photo) */}
-            <article className="lg:w-[90%] group" data-ach-reveal>
+            {/* 04 — IEEE Student Branch (Real IEEE Certificate of Recognition) */}
+            <article className="lg:w-[86%] group" data-ach-reveal>
+              <div className="relative aspect-[3/2] w-full overflow-hidden border border-hairline bg-elevated">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/achievements/ieee-branch.jpg"
+                  alt="IEEE Student Branch VIT Certificate of Recognition awarded to Yash Sawant"
+                  className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                />
+              </div>
+
+              <div className="mt-4">
+                <p className="font-mono text-[12px] tracking-[0.12em] text-signal">
+                  04
+                </p>
+                <h2 className="font-display font-medium text-[clamp(1.45rem,2.3vw,2rem)] leading-[1.12] tracking-tight text-ink-primary mt-1">
+                  IEEE Student Branch
+                </h2>
+                <p className="font-mono text-[11px] tracking-[0.1em] uppercase text-ink-secondary mt-1.5">
+                  Internal Permissions Officer, VIT ·{' '}
+                  {ieee?.timeframe ?? '2025 – 2026'}
+                </p>
+                {ieee && (
+                  <p className="font-sans text-[13.5px] leading-[1.55] text-ink-secondary mt-2">
+                    {ieee.summary}
+                  </p>
+                )}
+              </div>
+            </article>
+
+            {/* 05 — Community Service (Real Rotary beach cleanup photo) */}
+            <article className="lg:w-[86%] lg:ml-auto group" data-ach-reveal>
               <div className="relative aspect-[4/3] w-full overflow-hidden border border-hairline bg-elevated">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -124,7 +155,7 @@ export function AchievementsSection() {
 
               <div className="mt-4">
                 <p className="font-mono text-[12px] tracking-[0.12em] text-signal">
-                  04
+                  05
                 </p>
                 <h2 className="font-display font-medium text-[clamp(1.5rem,2.3vw,2rem)] leading-[1.12] tracking-tight text-ink-primary mt-1">
                   Community Service
@@ -142,10 +173,39 @@ export function AchievementsSection() {
             </article>
           </div>
 
-          {/* Right Staggered Column: 02 Hackathons + 03 IEEE + 05 Music & Art */}
+          {/* Right Staggered Column: 02 21st Aavishkar + 03 Hackathons + 06 Music & Art */}
           <div className="lg:col-span-6 space-y-12">
-            {/* 02 — Hackathons (Cognitive Clash, CESA) */}
-            <article className="lg:w-[86%] group" data-ach-reveal>
+            {/* 02 — Zonal Level Winners at the 21st Aavishkar */}
+            <article className="lg:w-[94%] group" data-ach-reveal>
+              <div className="relative aspect-[4/3] w-full overflow-hidden border border-hairline bg-elevated">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/achievements/aavishkar.jpg"
+                  alt="Zonal Level Winners on stage at the 21st Aavishkar Research Convention"
+                  className="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                />
+              </div>
+
+              <div className="mt-4">
+                <p className="font-mono text-[12px] tracking-[0.12em] text-signal">
+                  02
+                </p>
+                <h2 className="font-display font-medium text-[clamp(1.5rem,2.3vw,2rem)] leading-[1.12] tracking-tight text-ink-primary mt-1">
+                  Zonal Level Winners
+                </h2>
+                <p className="font-mono text-[11px] tracking-[0.1em] uppercase text-ink-secondary mt-1.5">
+                  21st Aavishkar · University of Mumbai
+                </p>
+                {aavishkar && (
+                  <p className="font-sans text-[13.5px] leading-[1.6] text-ink-secondary mt-2">
+                    {aavishkar.summary}
+                  </p>
+                )}
+              </div>
+            </article>
+
+            {/* 03 — Hackathons (Cognitive Clash, CESA) */}
+            <article className="lg:w-[86%] lg:ml-auto group" data-ach-reveal>
               <div className="relative aspect-[4/3] w-full overflow-hidden border border-hairline bg-elevated">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -157,7 +217,7 @@ export function AchievementsSection() {
 
               <div className="mt-4">
                 <p className="font-mono text-[12px] tracking-[0.12em] text-signal">
-                  02
+                  03
                 </p>
                 <h2 className="font-display font-medium text-[clamp(1.45rem,2.3vw,2rem)] leading-[1.12] tracking-tight text-ink-primary mt-1">
                   Hackathons
@@ -173,37 +233,7 @@ export function AchievementsSection() {
               </div>
             </article>
 
-            {/* 03 — IEEE Student Branch (Real IEEE Certificate of Recognition) */}
-            <article className="lg:w-[86%] lg:ml-auto group" data-ach-reveal>
-              <div className="relative aspect-[3/2] w-full overflow-hidden border border-hairline bg-elevated">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/achievements/ieee-branch.jpg"
-                  alt="IEEE Student Branch VIT Certificate of Recognition awarded to Yash Sawant"
-                  className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                />
-              </div>
-
-              <div className="mt-4">
-                <p className="font-mono text-[12px] tracking-[0.12em] text-signal">
-                  03
-                </p>
-                <h2 className="font-display font-medium text-[clamp(1.45rem,2.3vw,2rem)] leading-[1.12] tracking-tight text-ink-primary mt-1">
-                  IEEE Student Branch
-                </h2>
-                <p className="font-mono text-[11px] tracking-[0.1em] uppercase text-ink-secondary mt-1.5">
-                  Internal Permissions Officer, VIT ·{' '}
-                  {ieee?.timeframe ?? '2025 – 2026'}
-                </p>
-                {ieee && (
-                  <p className="font-sans text-[13.5px] leading-[1.55] text-ink-secondary mt-2">
-                    {ieee.summary}
-                  </p>
-                )}
-              </div>
-            </article>
-
-            {/* 05 — Music & Art (Real Harmonium performance photo) */}
+            {/* 06 — Music & Art (Real Harmonium performance photo) */}
             <article className="lg:w-[86%] group" data-ach-reveal>
               <div className="relative aspect-[4/3] w-full overflow-hidden border border-hairline bg-elevated">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -216,7 +246,7 @@ export function AchievementsSection() {
 
               <div className="mt-4">
                 <p className="font-mono text-[12px] tracking-[0.12em] text-signal">
-                  05
+                  06
                 </p>
                 <h2 className="font-display font-medium text-[clamp(1.45rem,2.3vw,2rem)] leading-[1.12] tracking-tight text-ink-primary mt-1">
                   Music &amp; Art

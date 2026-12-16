@@ -281,7 +281,13 @@ export interface AchievementItem {
   title: string;
   context: string;
   timeframe: string;
-  category: 'stage' | 'academic' | 'hackathon' | 'leadership' | 'community';
+  category:
+    | 'stage'
+    | 'research'
+    | 'academic'
+    | 'hackathon'
+    | 'leadership'
+    | 'community';
   summary: string;
 }
 
@@ -294,6 +300,15 @@ export const ACHIEVEMENTS_DATA: AchievementItem[] = [
     category: 'stage',
     summary:
       'Delivered a live stage demonstration of a hybrid AI framework, integrating PyTorch DDSP neural audio synthesis within live Hindustani classical music performance.',
+  },
+  {
+    id: 'ach-aavishkar',
+    title: 'Zonal Level Winners — 21st Aavishkar',
+    context: 'University of Mumbai · Inter-Collegiate Research Convention',
+    timeframe: '21st Edition',
+    category: 'research',
+    summary:
+      'Awarded Zonal Level Winners at the 21st Aavishkar Inter-Collegiate Research Convention organized by the University of Mumbai.',
   },
   {
     id: 'ach-cgpa',

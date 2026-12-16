@@ -41,6 +41,10 @@
   color-scheme: light;
 }
 
+:root[data-preloader='active'] #preloader-boot {
+  display: flex;
+}
+
 @layer base {
   html {
     background-color: var(--bg-obsidian);

@@ -100,6 +100,7 @@ export function PreloaderCurtain() {
   useLayoutEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) {
+      document.documentElement.setAttribute('data-preloader', 'done');
       try {
         window.sessionStorage.setItem(SESSION_KEY, '1');
       } catch {
@@ -118,11 +119,14 @@ export function PreloaderCurtain() {
     if (!seen) {
       setGreetingIndex(0);
       setMode('preloader');
+    } else {
+      document.documentElement.setAttribute('data-preloader', 'done');
     }
   }, []);
 
   useEffect(() => {
     if (mode !== 'preloader') return;
+    document.documentElement.setAttribute('data-preloader', 'done');
 
     if (pathRef.current) {
       pathRef.current.setAttribute('d', buildCurtainPath(1000, 0));

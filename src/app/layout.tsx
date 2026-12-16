@@ -67,6 +67,10 @@ export default function RootLayout({
                   var theme = (stored === 'light' || stored === 'dark') ? stored : 'dark';
                   document.documentElement.setAttribute('data-theme', theme);
                   document.documentElement.style.colorScheme = theme;
+
+                  var seen = window.sessionStorage.getItem('yash_sawant_preloader_seen') === '1';
+                  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                  document.documentElement.setAttribute('data-preloader', (!seen && !reduced) ? 'active' : 'done');
                 } catch (e) {}
               })();
             `,
@@ -74,6 +78,21 @@ export default function RootLayout({
         />
       </head>
       <body className="bg-obsidian text-ink-primary antialiased">
+        <div
+          id="preloader-boot"
+          aria-hidden="true"
+          className="fixed inset-0 z-[99] hidden flex-col items-center justify-center px-6 bg-obsidian select-none"
+        >
+          <div className="flex items-center gap-4">
+            <span className="inline-block w-2 h-2 rounded-full bg-signal shrink-0" />
+            <span className="font-display font-medium text-[clamp(1.75rem,3.6vw,3rem)] tracking-tight text-ink-primary">
+              Hello
+            </span>
+          </div>
+          <span className="absolute bottom-8 font-mono text-[10px] tracking-index uppercase text-ink-secondary/60">
+            CLICK OR ESC TO SKIP
+          </span>
+        </div>
         <ClientShell>
           <Header />
           <main>{children}</main>
