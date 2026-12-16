@@ -74,7 +74,8 @@ export function ContactSection() {
   const formContainerRef = useRef<HTMLDivElement>(null);
   const messageRef = useRef<HTMLTextAreaElement>(null);
   const [form, setForm] = useState<FormState>(INITIAL_FORM);
-  const [copied, setCopied] = useState(false);
+  const [copiedField, setCopiedField] = useState<'email' | 'phone' | null>(null);
+  const copyTimerRef = useRef<number | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [statusMessage, setStatusMessage] = useState<{
     type: 'success' | 'error';
@@ -97,13 +98,19 @@ export function ContactSection() {
     }
   };
 
-  const handleCopyEmail = async () => {
+  const handleCopy = async (field: 'email' | 'phone', value: string) => {
     try {
-      await navigator.clipboard.writeText(CONTACT_DATA.email);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2200);
+      await navigator.clipboard.writeText(value);
+      setCopiedField(field);
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+      copyTimerRef.current = window.setTimeout(() => {
+        setCopiedField(null);
+        copyTimerRef.current = null;
+      }, 2200);
     } catch {
-      setCopied(false);
+      setCopiedField(null);
     }
   };
 
@@ -192,23 +199,31 @@ export function ContactSection() {
                   </p>
                   <button
                     type="button"
-                    onClick={handleCopyEmail}
+                    onClick={() => handleCopy('email', CONTACT_DATA.email)}
                     className="group inline-flex items-center gap-3 text-left font-mono text-sm sm:text-base text-ink-primary hover:text-signal transition-colors"
                   >
                     <span>{CONTACT_DATA.email}</span>
                     <span className="px-2 py-0.5 border border-hairline text-[10px] tracking-[0.1em] uppercase text-ink-secondary group-hover:border-signal group-hover:text-signal transition-colors">
-                      {copied ? 'Copied' : 'Copy'}
+                      {copiedField === 'email' ? 'Copied' : 'Copy'}
                     </span>
                   </button>
                 </div>
 
-                <div className="font-mono text-[12px] tracking-[0.04em] text-ink-secondary">
+                <div className="inline-flex items-center gap-3 font-mono text-[12px] tracking-[0.04em] text-ink-secondary">
                   <a
                     href={`tel:${CONTACT_DATA.phone.replace(/\s+/g, '')}`}
                     className="hover:text-ink-primary transition-colors"
                   >
                     {CONTACT_DATA.phone}
                   </a>
+                  <button
+                    type="button"
+                    onClick={() => handleCopy('phone', CONTACT_DATA.phone)}
+                    aria-label="Copy phone number"
+                    className="px-2 py-0.5 border border-hairline text-[10px] tracking-[0.1em] uppercase text-ink-secondary hover:border-signal hover:text-signal transition-colors cursor-pointer"
+                  >
+                    {copiedField === 'phone' ? 'Copied' : 'Copy'}
+                  </button>
                 </div>
 
                 <div className="pt-5 border-t border-hairline">
