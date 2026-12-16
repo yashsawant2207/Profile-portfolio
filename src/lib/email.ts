@@ -18,10 +18,30 @@ export interface EmailForwardResult {
   reason?: string;
 }
 
+function formatTimestamp(isoTimestamp?: string): string {
+  const date = isoTimestamp ? new Date(isoTimestamp) : new Date();
+  const validDate = Number.isNaN(date.getTime()) ? new Date() : date;
+  const formattedIst = new Intl.DateTimeFormat('en-IN', {
+    timeZone: 'Asia/Kolkata',
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: true,
+  })
+    .format(validDate)
+    .replace(/\b(am|pm)\b/i, (m) => m.toUpperCase());
+
+  return `${formattedIst} IST (${validDate.toISOString()})`;
+}
+
 /** Forward a validated contact form submission to Yash's inbox via Resend. */
 export async function sendContactEmailNotification(
   payload: ContactSubmissionInput,
-  recordId: string
+  recordId: string,
+  createdAt?: string
 ): Promise<EmailForwardResult> {
   const apiKey = process.env.RESEND_API_KEY?.trim();
   if (!apiKey) {
@@ -31,6 +51,7 @@ export async function sendContactEmailNotification(
   const toEmail = process.env.CONTACT_TO_EMAIL?.trim() || DEFAULT_TO_EMAIL;
   const fromEmail = process.env.RESEND_FROM_EMAIL?.trim() || DEFAULT_FROM_EMAIL;
   const org = payload.organization?.trim();
+  const timestamp = formatTimestamp(createdAt);
   const subject = org
     ? `Portfolio Inquiry from ${payload.name} (${org})`
     : `Portfolio Inquiry from ${payload.name}`;
@@ -38,6 +59,7 @@ export async function sendContactEmailNotification(
   const safeName = escapeHtml(payload.name);
   const safeEmail = escapeHtml(payload.email);
   const safeOrg = org ? escapeHtml(org) : '—';
+  const safeTimestamp = escapeHtml(timestamp);
   const safeMessage = escapeHtml(payload.message).replace(/\r?\n/g, '<br />');
   const safeId = escapeHtml(recordId);
 
@@ -59,6 +81,10 @@ export async function sendContactEmailNotification(
           <td style="padding:6px 0;color:#121214;">${safeOrg}</td>
         </tr>
         <tr>
+          <td style="padding:6px 0;color:#5c5952;">Timestamp</td>
+          <td style="padding:6px 0;font-family:monospace;font-size:12px;color:#121214;">${safeTimestamp}</td>
+        </tr>
+        <tr>
           <td style="padding:6px 0;color:#5c5952;">Record ID</td>
           <td style="padding:6px 0;font-family:monospace;font-size:12px;color:#5c5952;">${safeId}</td>
         </tr>
@@ -74,6 +100,7 @@ export async function sendContactEmailNotification(
     `Name: ${payload.name}`,
     `Email: ${payload.email}`,
     `Organization: ${org || '—'}`,
+    `Timestamp: ${timestamp}`,
     `Record ID: ${recordId}`,
     '',
     payload.message,

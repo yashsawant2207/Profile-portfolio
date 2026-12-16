@@ -66,7 +66,8 @@ export async function POST(request: NextRequest) {
     try {
       const emailResult = await sendContactEmailNotification(
         parsed.data,
-        saved.id
+        saved.id,
+        saved.createdAt
       );
       emailForwarded = emailResult.sent;
       if (!emailResult.sent && emailResult.reason !== 'RESEND_API_KEY not configured') {

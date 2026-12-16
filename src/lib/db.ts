@@ -120,12 +120,23 @@ export function hashIpAddress(ip: string): string {
 export async function saveContactMessage(
   payload: ContactSubmissionInput,
   ipHash: string
-): Promise<{ ok: boolean; storage: 'supabase' | 'local-buffer'; id: string }> {
+): Promise<{
+  ok: boolean;
+  storage: 'supabase' | 'local-buffer';
+  id: string;
+  createdAt: string;
+}> {
   const client = getSupabaseClient(true);
   const fallbackId = `msg_${Date.now().toString(36)}`;
+  const fallbackCreatedAt = new Date().toISOString();
 
   if (!client) {
-    return { ok: true, storage: 'local-buffer', id: fallbackId };
+    return {
+      ok: true,
+      storage: 'local-buffer',
+      id: fallbackId,
+      createdAt: fallbackCreatedAt,
+    };
   }
 
   const { data, error } = await client
@@ -137,7 +148,7 @@ export async function saveContactMessage(
       message: payload.message,
       ip_hash: ipHash,
     })
-    .select('id')
+    .select('id, created_at')
     .single();
 
   if (error) {
@@ -148,5 +159,6 @@ export async function saveContactMessage(
     ok: true,
     storage: 'supabase',
     id: data?.id ?? fallbackId,
+    createdAt: data?.created_at ?? fallbackCreatedAt,
   };
 }
