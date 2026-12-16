@@ -146,10 +146,94 @@ export function AboutSection() {
 
             {/* 3-Domain Visual Proof Strip */}
             <div className="pt-4 grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div className="border border-dark-hairline bg-paper p-4">
-                <svg viewBox="0 0 160 54" className="w-full h-12 block mb-3" aria-hidden="true">
-                  <path d="M0 44 L26 28 L54 34 L88 10 L122 24 L160 8" fill="none" stroke="var(--ink-dark)" strokeWidth="1.4" />
-                  <path d="M12 42 Q 58 22, 96 30 T 156 16" fill="none" stroke="#D95D39" strokeWidth="1.2" strokeDasharray="3 2" />
+              {/* 01 — Remote Sensing: SAR Orbital Swath & Glacier Topography */}
+              <div className="group border border-dark-hairline bg-paper p-4 hover:border-signal/60 transition-colors">
+                <svg
+                  viewBox="0 0 220 72"
+                  className="w-full h-14 block mb-3"
+                  aria-hidden="true"
+                >
+                  <defs>
+                    <linearGradient id="sarFill" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="#D95D39" stopOpacity="0.18" />
+                      <stop offset="100%" stopColor="#D95D39" stopOpacity="0" />
+                    </linearGradient>
+                  </defs>
+
+                  {/* Topographic mountain / glacier ridges */}
+                  <path
+                    d="M8 60 Q 42 54, 68 38 T 126 24 T 178 34 T 212 18 L 212 64 L 8 64 Z"
+                    fill="url(#sarFill)"
+                  />
+                  <path
+                    d="M8 60 Q 42 54, 68 38 T 126 24 T 178 34 T 212 18"
+                    fill="none"
+                    stroke="var(--ink-dark)"
+                    strokeWidth="1.4"
+                    strokeLinecap="round"
+                  />
+                  <path
+                    d="M12 63 Q 50 56, 78 46 T 136 37 T 208 32"
+                    fill="none"
+                    stroke="var(--ink-dark)"
+                    strokeOpacity="0.35"
+                    strokeWidth="1"
+                    strokeDasharray="2 3"
+                  />
+
+                  {/* Orbital trajectory arc & satellite node */}
+                  <path
+                    d="M 24 14 Q 112 2, 198 20"
+                    fill="none"
+                    stroke="#D95D39"
+                    strokeOpacity="0.55"
+                    strokeWidth="1"
+                    strokeDasharray="3 3"
+                  />
+                  <circle cx="88" cy="10" r="2.8" fill="#D95D39" />
+                  <circle
+                    cx="88"
+                    cy="10"
+                    r="6"
+                    fill="none"
+                    stroke="#D95D39"
+                    strokeOpacity="0.35"
+                    strokeWidth="0.9"
+                  />
+
+                  {/* SAR radar swath cone & pulse arcs */}
+                  <line
+                    x1="88"
+                    y1="10"
+                    x2="68"
+                    y2="38"
+                    stroke="#D95D39"
+                    strokeOpacity="0.32"
+                    strokeWidth="0.9"
+                  />
+                  <line
+                    x1="88"
+                    y1="10"
+                    x2="126"
+                    y2="24"
+                    stroke="#D95D39"
+                    strokeOpacity="0.32"
+                    strokeWidth="0.9"
+                  />
+                  <path
+                    d="M 79 20 A 14 14 0 0 0 100 18"
+                    fill="none"
+                    stroke="#D95D39"
+                    strokeOpacity="0.7"
+                    strokeWidth="1.1"
+                  />
+                  <path
+                    d="M 74 28 A 23 23 0 0 0 111 22"
+                    fill="none"
+                    stroke="#D95D39"
+                    strokeOpacity="0.45"
+                    strokeWidth="1"
+                  />
                 </svg>
                 <p className="font-mono text-[10px] tracking-[0.08em] uppercase text-signal">
                   Remote Sensing
@@ -159,11 +243,64 @@ export function AboutSection() {
                 </p>
               </div>
 
-              <div className="border border-dark-hairline bg-paper p-4">
-                <svg viewBox="0 0 160 54" className="w-full h-12 block mb-3" aria-hidden="true">
-                  <ellipse cx="52" cy="27" rx="22" ry="15" fill="rgba(148,118,168,0.2)" stroke="var(--ink-dark)" strokeWidth="1.3" />
-                  <ellipse cx="96" cy="29" rx="24" ry="16" fill="rgba(217,93,57,0.22)" stroke="#D95D39" strokeWidth="1.4" />
-                  <rect x="70" y="10" width="52" height="36" fill="none" stroke="var(--border-dark-hairline)" strokeDasharray="3 2" strokeWidth="1" />
+              {/* 02 — Computer Vision: Precision Reticle, Instance Mask & Landmark Graph */}
+              <div className="group border border-dark-hairline bg-paper p-4 hover:border-signal/60 transition-colors">
+                <svg
+                  viewBox="0 0 220 72"
+                  className="w-full h-14 block mb-3"
+                  aria-hidden="true"
+                >
+                  {/* Corner detection brackets */}
+                  <g
+                    fill="none"
+                    stroke="var(--ink-dark)"
+                    strokeOpacity="0.55"
+                    strokeWidth="1.2"
+                  >
+                    <path d="M 46 20 L 46 11 L 56 11" />
+                    <path d="M 164 11 L 174 11 L 174 20" />
+                    <path d="M 46 52 L 46 61 L 56 61" />
+                    <path d="M 164 61 L 174 61 L 174 52" />
+                  </g>
+
+                  {/* Organic overlapping instance segmentation masks */}
+                  <path
+                    d="M 72 36 C 72 22, 92 17, 105 24 C 117 30, 114 48, 99 53 C 85 57, 72 49, 72 36 Z"
+                    fill="var(--ink-dark)"
+                    fillOpacity="0.06"
+                    stroke="var(--ink-dark)"
+                    strokeWidth="1.25"
+                  />
+                  <path
+                    d="M 103 38 C 103 24, 124 18, 139 25 C 151 31, 150 49, 134 54 C 119 58, 103 50, 103 38 Z"
+                    fill="#D95D39"
+                    fillOpacity="0.16"
+                    stroke="#D95D39"
+                    strokeWidth="1.35"
+                  />
+
+                  {/* Spatial landmark skeleton edges & keypoints */}
+                  <polyline
+                    points="85,36 104,28 124,38 142,30"
+                    fill="none"
+                    stroke="var(--ink-dark)"
+                    strokeOpacity="0.65"
+                    strokeWidth="1"
+                  />
+                  <line
+                    x1="104"
+                    y1="28"
+                    x2="112"
+                    y2="48"
+                    stroke="#D95D39"
+                    strokeOpacity="0.7"
+                    strokeWidth="1"
+                  />
+                  <circle cx="85" cy="36" r="2.2" fill="var(--ink-dark)" />
+                  <circle cx="104" cy="28" r="2.4" fill="#D95D39" />
+                  <circle cx="124" cy="38" r="2.4" fill="#D95D39" />
+                  <circle cx="142" cy="30" r="2.2" fill="var(--ink-dark)" />
+                  <circle cx="112" cy="48" r="2" fill="var(--ink-dark)" />
                 </svg>
                 <p className="font-mono text-[10px] tracking-[0.08em] uppercase text-signal">
                   Computer Vision
@@ -173,22 +310,65 @@ export function AboutSection() {
                 </p>
               </div>
 
-              <div className="border border-dark-hairline bg-paper p-4">
-                <svg viewBox="0 0 160 54" className="w-full h-12 block mb-3" aria-hidden="true">
-                  <line x1="0" y1="27" x2="160" y2="27" stroke="var(--border-dark-hairline)" strokeWidth="1" />
-                  {[12, 20, 28, 36, 44, 52, 60, 68, 76, 84, 92, 100, 108, 116, 124, 132, 140, 148].map((x, idx) => {
-                    const h = 3 + Math.abs(Math.sin(idx * 0.65)) * 18;
+              {/* 03 — Neural Audio: Harmonic Standing Wave & Spectral Envelope */}
+              <div className="group border border-dark-hairline bg-paper p-4 hover:border-signal/60 transition-colors">
+                <svg
+                  viewBox="0 0 220 72"
+                  className="w-full h-14 block mb-3"
+                  aria-hidden="true"
+                >
+                  <line
+                    x1="12"
+                    y1="36"
+                    x2="208"
+                    y2="36"
+                    stroke="var(--border-dark-hairline)"
+                    strokeWidth="1"
+                  />
+
+                  {/* Tapered spectral bars */}
+                  {Array.from({ length: 23 }, (_, idx) => {
+                    const x = 22 + idx * 8;
+                    const t = idx / 22;
+                    const env = Math.sin(t * Math.PI);
+                    const h = (3 + Math.abs(Math.sin(idx * 0.72 + 0.4)) * 19) * env;
+                    const y = (36 - h).toFixed(2);
+                    const barH = (h * 2).toFixed(2);
+                    const accent = idx === 7 || idx === 11 || idx === 15;
                     return (
                       <rect
                         key={x}
-                        x={x}
-                        y={27 - h}
-                        width="3"
-                        height={h * 2}
-                        fill={idx % 5 === 2 ? '#D95D39' : 'var(--ink-dark)'}
+                        x={x - 1}
+                        y={y}
+                        width="2"
+                        height={barH}
+                        rx="1"
+                        fill={accent ? '#D95D39' : 'var(--ink-dark)'}
+                        fillOpacity={accent ? 0.85 : 0.22}
                       />
                     );
                   })}
+
+                  {/* Intertwined harmonic sine curves (fundamental + raga overtone) */}
+                  <path
+                    d="M 14 36 C 42 10, 68 10, 96 36 C 124 62, 150 62, 178 36 C 190 25, 198 25, 206 36"
+                    fill="none"
+                    stroke="var(--ink-dark)"
+                    strokeWidth="1.4"
+                    strokeLinecap="round"
+                  />
+                  <path
+                    d="M 14 36 C 36 56, 58 56, 80 36 C 102 16, 124 16, 146 36 C 168 56, 188 52, 206 36"
+                    fill="none"
+                    stroke="#D95D39"
+                    strokeWidth="1.3"
+                    strokeLinecap="round"
+                  />
+
+                  {/* Swar / harmonic nodes on zero-crossings */}
+                  <circle cx="96" cy="36" r="2.3" fill="#D95D39" />
+                  <circle cx="146" cy="36" r="2" fill="var(--ink-dark)" />
+                  <circle cx="55" cy="17" r="1.8" fill="var(--ink-dark)" />
                 </svg>
                 <p className="font-mono text-[10px] tracking-[0.08em] uppercase text-signal">
                   Neural Audio
