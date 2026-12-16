@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { hashIpAddress, saveContactMessage } from '@/lib/db';
+import { sendContactEmailNotification } from '@/lib/email';
 import { checkRateLimit } from '@/lib/rate-limit';
 import { contactSubmissionSchema } from '@/lib/schemas';
 
@@ -60,11 +61,27 @@ export async function POST(request: NextRequest) {
 
   try {
     const saved = await saveContactMessage(parsed.data, ipHash);
+
+    let emailForwarded = false;
+    try {
+      const emailResult = await sendContactEmailNotification(
+        parsed.data,
+        saved.id
+      );
+      emailForwarded = emailResult.sent;
+      if (!emailResult.sent && emailResult.reason !== 'RESEND_API_KEY not configured') {
+        console.error('[contact] Email forwarding failed:', emailResult.reason);
+      }
+    } catch (emailErr) {
+      console.error('[contact] Email forwarding error:', emailErr);
+    }
+
     return NextResponse.json(
       {
         ok: true,
         id: saved.id,
         storage: saved.storage,
+        emailForwarded,
         remaining: rate.remaining,
       },
       { status: 201 }
