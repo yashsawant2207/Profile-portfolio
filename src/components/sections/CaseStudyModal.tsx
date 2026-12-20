@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { usePortfolio } from '@/context/PortfolioContext';
 import {
   PROJECT_GITHUB_URLS,
+  PROJECT_LIVE_URLS,
   PROJECTS_DATA,
   type ProjectCaseStudy,
 } from '@/data/portfolio';
@@ -60,6 +61,14 @@ const PROJECT_GALLERIES: Record<string, GallerySlide[]> = {
       src: '/projects/movie-recommendation.jpg',
       caption: 'Movie Recommendation System — Cosine Similarity Space',
     },
+  ],
+  'automod-ai': [
+    { src: '/projects/automod-ai/01-hero.png', caption: 'Landing — AutoMod AI Showcase' },
+    { src: '/projects/automod-ai/02-studio-before-after.png', caption: 'Studio — Fast Panel-Masked Before / After' },
+    { src: '/projects/automod-ai/03-studio-detailed.png', caption: 'Studio — Detailed Body Kit Edit (Lip Spoiler)' },
+    { src: '/projects/automod-ai/04-results-strip.png', caption: 'Detailed Engine — Side Skirts, Diffuser & Lip Spoiler' },
+    { src: '/projects/automod-ai/05-my-builds.png', caption: 'My Builds — Saved Transformations Gallery' },
+    { src: '/projects/automod-ai/06-advisor-hub.png', caption: 'Upgrade Advisor — Budget-Aware Fitment & Parts' },
   ],
 };
 
@@ -142,6 +151,7 @@ export function CaseStudyModal() {
   const isGallery = slides.length > 1;
   const activeSlide = slides[slideIndex] ?? slides[0];
   const githubUrl = PROJECT_GITHUB_URLS[activeProject.slug] ?? null;
+  const liveUrl = PROJECT_LIVE_URLS[activeProject.slug] ?? null;
 
   const stepSlide = (dir: -1 | 1) => {
     setSlideIndex((prev) => (prev + dir + slides.length) % slides.length);
@@ -225,6 +235,16 @@ export function CaseStudyModal() {
                 >
                   × Close [Esc]
                 </button>
+                {liveUrl && (
+                  <a
+                    href={liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-mono text-[11px] tracking-[0.1em] uppercase text-signal hover:text-ink-primary transition-colors"
+                  >
+                    Live Showcase ↗
+                  </a>
+                )}
                 {githubUrl && (
                   <a
                     href={githubUrl}

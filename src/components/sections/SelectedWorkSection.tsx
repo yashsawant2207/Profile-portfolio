@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { View } from '@react-three/drei';
 import {
   PROJECT_GITHUB_URLS,
+  PROJECT_LIVE_URLS,
   type ProjectCaseStudy,
 } from '@/data/portfolio';
 import { usePortfolio } from '@/context/PortfolioContext';
@@ -57,6 +58,7 @@ const BACKDROP_TITLES: Record<string, string> = {
   taskflow: 'TASKFLOW',
   spectravision: 'SPECTRA',
   'movie-recommendation': 'RECOMMENDER',
+  'automod-ai': 'AUTOMOD',
 };
 
 export function SelectedWorkSection({ projects }: SelectedWorkSectionProps) {
@@ -78,6 +80,9 @@ export function SelectedWorkSection({ projects }: SelectedWorkSectionProps) {
   const currentProject = projects[activeIndex] ?? projects[0];
   const currentGithubUrl = currentProject
     ? PROJECT_GITHUB_URLS[currentProject.slug] ?? null
+    : null;
+  const currentLiveUrl = currentProject
+    ? PROJECT_LIVE_URLS[currentProject.slug] ?? null
     : null;
 
   useEffect(() => {
@@ -233,6 +238,16 @@ export function SelectedWorkSection({ projects }: SelectedWorkSectionProps) {
               {currentProject.stack.slice(0, 3).join(' · ')}
             </span>
           )}
+          {currentLiveUrl && (
+            <a
+              href={currentLiveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-4 py-3 rounded border border-hairline-strong font-mono text-[11px] tracking-[0.1em] uppercase text-ink-primary hover:border-signal hover:text-signal transition-colors whitespace-nowrap"
+            >
+              Live ↗
+            </a>
+          )}
           {currentGithubUrl && (
             <a
               href={currentGithubUrl}
@@ -283,6 +298,7 @@ export function SelectedWorkSection({ projects }: SelectedWorkSectionProps) {
           <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-5">
             {projects.map((project, idx) => {
               const githubUrl = PROJECT_GITHUB_URLS[project.slug] ?? null;
+              const liveUrl = PROJECT_LIVE_URLS[project.slug] ?? null;
               return (
                 <article
                   key={project.slug}
@@ -324,6 +340,16 @@ export function SelectedWorkSection({ projects }: SelectedWorkSectionProps) {
                       {project.stack.slice(0, 3).join(' · ')}
                     </span>
                     <div className="flex items-center gap-3 shrink-0">
+                      {liveUrl && (
+                        <a
+                          href={liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-mono text-[10px] tracking-[0.08em] uppercase text-ink-secondary hover:text-signal transition-colors"
+                        >
+                          Live ↗
+                        </a>
+                      )}
                       {githubUrl && (
                         <a
                           href={githubUrl}

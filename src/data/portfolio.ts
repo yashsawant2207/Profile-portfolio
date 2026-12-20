@@ -35,6 +35,11 @@ export const PROJECT_GITHUB_URLS: Record<string, string> = {
   spectravision: 'https://github.com/yashsawant2207/SpectraVision',
   'movie-recommendation':
     'https://github.com/yashsawant2207/movierecommendationsystem',
+  'automod-ai': 'https://github.com/yashsawant2207/AutoMod_AI',
+};
+
+export const PROJECT_LIVE_URLS: Record<string, string> = {
+  'automod-ai': 'https://automod-ai-iota.vercel.app',
 };
 
 export const RAJYOG_GITHUB_URL =
@@ -99,7 +104,7 @@ export const HERO_DATA = {
 export const PROJECTS_DATA: ProjectCaseStudy[] = [
   {
     slug: 'shadaj',
-    indexLabel: '01 / 08',
+    indexLabel: '01 / 09',
     title: 'SHADAJ',
     timeframe: 'Feb 2026 – Present',
     domain: 'AI / DSP',
@@ -113,7 +118,7 @@ export const PROJECTS_DATA: ProjectCaseStudy[] = [
   },
   {
     slug: 'lawshift',
-    indexLabel: '02 / 08',
+    indexLabel: '02 / 09',
     title: 'LawShift',
     timeframe: 'Oct 2026',
     domain: 'NLP / Legal Tech',
@@ -127,7 +132,7 @@ export const PROJECTS_DATA: ProjectCaseStudy[] = [
   },
   {
     slug: 'orbital',
-    indexLabel: '03 / 08',
+    indexLabel: '03 / 09',
     title: 'ORBITAL',
     timeframe: 'Sep 2026',
     domain: '3D WebGL / Orbital Analytics',
@@ -141,7 +146,7 @@ export const PROJECTS_DATA: ProjectCaseStudy[] = [
   },
   {
     slug: 'avani',
-    indexLabel: '04 / 08',
+    indexLabel: '04 / 09',
     title: 'AVANI',
     timeframe: 'Jul 2025 – Nov 2025',
     domain: 'Computer Vision / Remote Sensing',
@@ -160,7 +165,7 @@ export const PROJECTS_DATA: ProjectCaseStudy[] = [
   },
   {
     slug: 'cellular-segmentation',
-    indexLabel: '05 / 08',
+    indexLabel: '05 / 09',
     title: 'Cellular Segmentation',
     timeframe: 'Aug 2025',
     domain: 'Biomedical Vision',
@@ -174,7 +179,7 @@ export const PROJECTS_DATA: ProjectCaseStudy[] = [
   },
   {
     slug: 'taskflow',
-    indexLabel: '06 / 08',
+    indexLabel: '06 / 09',
     title: 'TaskFlow',
     timeframe: 'Dec 2026',
     domain: 'Mobile / AI Productivity',
@@ -188,7 +193,7 @@ export const PROJECTS_DATA: ProjectCaseStudy[] = [
   },
   {
     slug: 'spectravision',
-    indexLabel: '07 / 08',
+    indexLabel: '07 / 09',
     title: 'SpectraVision',
     timeframe: 'Apr 2026',
     domain: 'Geospatial Vision',
@@ -202,7 +207,7 @@ export const PROJECTS_DATA: ProjectCaseStudy[] = [
   },
   {
     slug: 'movie-recommendation',
-    indexLabel: '08 / 08',
+    indexLabel: '08 / 09',
     title: 'Movie Recommendation System',
     timeframe: 'Dec 2026',
     domain: 'Machine Learning',
@@ -213,6 +218,20 @@ export const PROJECTS_DATA: ProjectCaseStudy[] = [
       'Python and Jupyter Notebook recommendation pipeline backed by serialized movie metadata, user profiles, watch history, and precomputed similarity matrices.',
     stack: ['Python', 'Jupyter Notebook', 'Similarity Matrix'],
     sortOrder: 8,
+  },
+  {
+    slug: 'automod-ai',
+    indexLabel: '09 / 09',
+    title: 'AutoMod AI',
+    timeframe: 'Dec 2026',
+    domain: 'Generative Vision / Full-Stack AI',
+    hook: 'AI car modification visualizer pairing YOLO11s-seg panel-masked InstructPix2Pix and Qwen-Image-Edit engines with a budget-aware Upgrade Advisor.',
+    problem:
+      'Previewing exterior car modifications before buying parts usually yields ungrounded edits that distort glass, backgrounds, and unedited panels, alongside hallucinated fitment and pricing advice.',
+    architecture:
+      'Next.js 16 and Supabase full-stack studio orchestrating a single-lock FastAPI inference service with two engines—Fast (CLIP angle detection, YOLO11s-seg panel compositing, and InstructPix2Pix + LoRA for paint, wrap, wheels, hood, and lip spoilers) and Detailed (subprocess-isolated Qwen-Image-Edit-2511 q4 + Lightning LoRA via mflux for body kits)—paired with a rule-grounded Upgrade Advisor (Ollama qwen2.5:3b with numeric/part post-checks).',
+    stack: ['Next.js', 'TypeScript', 'Python', 'FastAPI', 'InstructPix2Pix', 'Qwen-Image-Edit', 'YOLO11', 'Supabase'],
+    sortOrder: 9,
   },
 ];
 

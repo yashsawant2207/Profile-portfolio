@@ -30,6 +30,7 @@ const SUBTITLES: Record<string, string> = {
   taskflow: 'TaskFlow',
   spectravision: 'SpectraVision',
   'movie-recommendation': 'Movie Recommender',
+  'automod-ai': 'AutoMod AI',
 };
 
 const ARTWORK_PATHS: Record<string, string> = {
@@ -41,6 +42,7 @@ const ARTWORK_PATHS: Record<string, string> = {
   taskflow: '/projects/taskflow.jpg',
   spectravision: '/projects/spectravision.jpg',
   'movie-recommendation': '/projects/movie-recommendation.jpg',
+  'automod-ai': '/projects/automod-ai.jpg',
 };
 
 function drawFallbackArt(
