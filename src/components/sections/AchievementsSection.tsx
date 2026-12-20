@@ -67,7 +67,7 @@ export function AchievementsSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Left Column: 01 TEDx Presenter + 04 IEEE + 05 Community Service */}
           <div className="lg:col-span-6 space-y-12">
-            {/* 01 — TEDx Presenter (Portrait stage photo framed cleanly) */}
+            {/* 01 — TEDx Speaker (Portrait stage photo framed cleanly) */}
             <article className="group" data-ach-reveal>
               <a
                 href={TEDX_VIDEO_URL}
@@ -89,7 +89,7 @@ export function AchievementsSection() {
                   01
                 </p>
                 <h2 className="font-display font-medium text-[clamp(1.9rem,3.2vw,2.75rem)] leading-[1.06] tracking-tight text-ink-primary mt-1">
-                  TEDx Presenter
+                  TEDx Speaker
                 </h2>
                 <p className="font-mono text-[11px] tracking-[0.12em] uppercase text-ink-secondary mt-1.5">
                   {tedx?.context ?? 'Team Shadaj Pancham'} ·{' '}

@@ -258,7 +258,7 @@ export const EXPERIENCES_DATA: ExperienceItem[] = [
   },
   {
     id: 'exp-tedx',
-    organization: 'TEDx Presenter | Team Shadaj Pancham',
+    organization: 'TEDx Speaker | Team Shadaj Pancham',
     role: '',
     timeframe: 'Mar 2026',
     summary:
@@ -313,7 +313,7 @@ export interface AchievementItem {
 export const ACHIEVEMENTS_DATA: AchievementItem[] = [
   {
     id: 'ach-tedx',
-    title: 'TEDx Presenter — Live Stage Demonstration',
+    title: 'TEDx Speaker — Live Stage Demonstration',
     context: 'Team Shadaj Pancham',
     timeframe: 'Mar 2026',
     category: 'stage',

@@ -94,8 +94,8 @@ values
     2
   ),
   (
-    'TEDx Presenter | Team Shadaj Pancham',
-    'Presenter',
+    'TEDx Speaker | Team Shadaj Pancham',
+    'Speaker',
     'Mar 2026',
     'Delivered a live stage demonstration integrating neural audio synthesis within live Hindustani classical music performance.',
     'leadership',

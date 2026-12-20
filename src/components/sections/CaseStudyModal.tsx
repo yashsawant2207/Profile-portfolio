@@ -86,11 +86,16 @@ export function CaseStudyModal() {
   const { activeProject, openProject, closeProject, reducedMotion } = usePortfolio();
   const [slideIndex, setSlideIndex] = useState(0);
   const [isClosing, setIsClosing] = useState(false);
+  const [isLightboxOpen, setIsLightboxOpen] = useState(false);
   const closeTimerRef = useRef<number | null>(null);
+
+  const slides = activeProject ? getProjectSlides(activeProject) : [];
+  const slideCount = slides.length;
 
   useEffect(() => {
     setSlideIndex(0);
     setIsClosing(false);
+    setIsLightboxOpen(false);
   }, [activeProject?.slug]);
 
   useEffect(() => {
@@ -103,6 +108,7 @@ export function CaseStudyModal() {
 
   const handleClose = useCallback(() => {
     if (isClosing) return;
+    setIsLightboxOpen(false);
     if (reducedMotion) {
       closeProject();
       return;
@@ -127,37 +133,52 @@ export function CaseStudyModal() {
     [activeProject, openProject]
   );
 
+  const stepSlide = useCallback(
+    (dir: -1 | 1) => {
+      if (slideCount <= 1) return;
+      setSlideIndex((prev) => (prev + dir + slideCount) % slideCount);
+    },
+    [slideCount]
+  );
+
   useEffect(() => {
     if (!activeProject) return;
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         e.preventDefault();
-        handleClose();
+        if (isLightboxOpen) {
+          setIsLightboxOpen(false);
+        } else {
+          handleClose();
+        }
       } else if (e.key === 'ArrowLeft') {
         e.preventDefault();
-        stepProject(-1);
+        if (isLightboxOpen) {
+          stepSlide(-1);
+        } else {
+          stepProject(-1);
+        }
       } else if (e.key === 'ArrowRight') {
         e.preventDefault();
-        stepProject(1);
+        if (isLightboxOpen) {
+          stepSlide(1);
+        } else {
+          stepProject(1);
+        }
       }
     };
 
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [activeProject, handleClose, stepProject]);
+  }, [activeProject, handleClose, isLightboxOpen, stepProject, stepSlide]);
 
   if (!activeProject) return null;
 
-  const slides = getProjectSlides(activeProject);
   const isGallery = slides.length > 1;
   const activeSlide = slides[slideIndex] ?? slides[0];
   const githubUrl = PROJECT_GITHUB_URLS[activeProject.slug] ?? null;
   const liveUrl = PROJECT_LIVE_URLS[activeProject.slug] ?? null;
-
-  const stepSlide = (dir: -1 | 1) => {
-    setSlideIndex((prev) => (prev + dir + slides.length) % slides.length);
-  };
 
   return (
     <div
@@ -306,24 +327,37 @@ export function CaseStudyModal() {
 
             <div className="space-y-3">
               <div
-                className={`relative w-full border border-hairline overflow-hidden bg-elevated ${
+                className={`group/preview relative w-full border border-hairline overflow-hidden bg-elevated ${
                   isGallery ? 'aspect-[16/10]' : 'aspect-square'
                 }`}
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={activeSlide.src}
-                  alt={activeSlide.caption}
-                  className={`w-full h-full block ${
-                    isGallery ? 'object-contain' : 'object-cover'
-                  }`}
-                />
+                <button
+                  type="button"
+                  onClick={() => setIsLightboxOpen(true)}
+                  aria-label={`Enlarge ${activeSlide.caption}`}
+                  className="w-full h-full block cursor-zoom-in focus:outline-none"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={activeSlide.src}
+                    alt={activeSlide.caption}
+                    className={`w-full h-full block transition-transform duration-300 ease-out group-hover/preview:scale-[1.015] ${
+                      isGallery ? 'object-contain' : 'object-cover'
+                    }`}
+                  />
+                  <span className="pointer-events-none absolute right-2.5 bottom-2.5 px-2 py-1 border border-hairline bg-obsidian/85 font-mono text-[10px] tracking-[0.08em] uppercase text-ink-secondary group-hover/preview:text-ink-primary group-hover/preview:border-signal transition-colors">
+                    Enlarge ⤢
+                  </span>
+                </button>
 
                 {isGallery && (
                   <>
                     <button
                       type="button"
-                      onClick={() => stepSlide(-1)}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        stepSlide(-1);
+                      }}
                       aria-label="Previous image"
                       className="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center border border-hairline bg-obsidian/80 text-ink-primary hover:border-signal hover:text-signal transition-colors font-mono text-sm"
                     >
@@ -331,7 +365,10 @@ export function CaseStudyModal() {
                     </button>
                     <button
                       type="button"
-                      onClick={() => stepSlide(1)}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        stepSlide(1);
+                      }}
                       aria-label="Next image"
                       className="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center border border-hairline bg-obsidian/80 text-ink-primary hover:border-signal hover:text-signal transition-colors font-mono text-sm"
                     >
@@ -387,6 +424,84 @@ export function CaseStudyModal() {
           </div>
         </div>
       </div>
+
+      {/* Enlarged Image Lightbox */}
+      {isLightboxOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Enlarged view of ${activeSlide.caption}`}
+          onClick={(e) => {
+            e.stopPropagation();
+            if (e.target === e.currentTarget) {
+              setIsLightboxOpen(false);
+            }
+          }}
+          className="fixed inset-0 z-[75] flex flex-col items-center justify-center p-4 sm:p-8 bg-obsidian/96 backdrop-blur-sm"
+        >
+          <div className="w-full max-w-6xl flex items-center justify-between gap-4 mb-3">
+            <span className="font-sans text-[13px] sm:text-[14px] text-ink-primary truncate">
+              {activeSlide.caption}
+            </span>
+            <div className="flex items-center gap-4 shrink-0">
+              {isGallery && (
+                <span className="font-mono text-[11px] tracking-[0.08em] text-signal">
+                  {String(slideIndex + 1).padStart(2, '0')} /{' '}
+                  {String(slides.length).padStart(2, '0')}
+                </span>
+              )}
+              <button
+                type="button"
+                onClick={() => setIsLightboxOpen(false)}
+                aria-label="Close enlarged image"
+                className="px-2.5 py-1 border border-hairline bg-obsidian text-ink-secondary hover:border-signal hover:text-signal transition-colors font-mono text-[11px] tracking-[0.08em] uppercase"
+              >
+                × Close [Esc]
+              </button>
+            </div>
+          </div>
+
+          <div
+            onClick={() => setIsLightboxOpen(false)}
+            className="relative flex items-center justify-center max-w-[94vw] max-h-[82vh] cursor-zoom-out"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={activeSlide.src}
+              alt={activeSlide.caption}
+              onClick={(e) => e.stopPropagation()}
+              className="max-w-[92vw] max-h-[82vh] w-auto h-auto object-contain border border-hairline-strong bg-elevated cursor-default shadow-2xl"
+            />
+
+            {isGallery && (
+              <>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    stepSlide(-1);
+                  }}
+                  aria-label="Previous enlarged image"
+                  className="fixed left-3 sm:left-6 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center border border-hairline-strong bg-obsidian/90 text-ink-primary hover:border-signal hover:text-signal transition-colors font-mono text-base"
+                >
+                  ←
+                </button>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    stepSlide(1);
+                  }}
+                  aria-label="Next enlarged image"
+                  className="fixed right-3 sm:right-6 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center border border-hairline-strong bg-obsidian/90 text-ink-primary hover:border-signal hover:text-signal transition-colors font-mono text-base"
+                >
+                  →
+                </button>
+              </>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 }
