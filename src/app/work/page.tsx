@@ -3,7 +3,7 @@ import React from 'react';
 import { getProjects } from '@/lib/db';
 import { SelectedWorkSection } from '@/components/sections/SelectedWorkSection';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: 'Work — Yash Sawant',

@@ -69,10 +69,19 @@ function ThemeToggleButton() {
 
 export function Header() {
   const pathname = usePathname();
+  const { routeCurtainHref } = usePortfolio();
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
     <header className="fixed top-0 inset-x-0 z-40 bg-obsidian/95 backdrop-blur-sm border-b border-hairline transition-colors duration-200">
+      {routeCurtainHref && (
+        <div
+          aria-hidden="true"
+          className="absolute top-0 inset-x-0 h-[2px] overflow-hidden bg-signal/20 pointer-events-none"
+        >
+          <div className="h-full w-1/2 bg-signal route-progress-bar" />
+        </div>
+      )}
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 h-14 flex items-center justify-between gap-4">
         <CurtainLink
           href="/"
@@ -92,12 +101,13 @@ export function Header() {
         <div className="hidden md:flex items-center gap-7">
           <nav aria-label="Primary" className="flex items-center gap-7">
             {NAV_LINKS.map((item) => {
-              const isActive = pathname === item.href;
+              const isPending = routeCurtainHref === item.href;
+              const isActive = isPending || (!routeCurtainHref && pathname === item.href);
               return (
                 <CurtainLink
                   key={item.href}
                   href={item.href}
-                  aria-current={isActive ? 'page' : undefined}
+                  aria-current={pathname === item.href ? 'page' : undefined}
                   className={`relative font-sans text-[13px] transition-colors py-1 ${
                     isActive
                       ? 'text-ink-primary font-medium'
@@ -108,7 +118,9 @@ export function Header() {
                   {isActive && (
                     <span
                       aria-hidden="true"
-                      className="absolute left-0 right-0 -bottom-0.5 h-[1.5px] bg-signal"
+                      className={`absolute left-0 right-0 -bottom-0.5 h-[1.5px] bg-signal ${
+                        isPending ? 'animate-pulse' : ''
+                      }`}
                     />
                   )}
                 </CurtainLink>

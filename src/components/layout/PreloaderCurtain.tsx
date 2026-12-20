@@ -4,6 +4,11 @@ import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from
 import { usePathname, useRouter } from 'next/navigation';
 import gsap from 'gsap';
 import { usePortfolio } from '@/context/PortfolioContext';
+import {
+  getRouteLabel,
+  getSkeletonVariant,
+  PageSkeleton,
+} from '@/components/ui/PageSkeleton';
 
 const SESSION_KEY = 'yash_sawant_preloader_seen';
 
@@ -32,16 +37,20 @@ export function PreloaderCurtain() {
 
   const [mode, setMode] = useState<'idle' | 'preloader' | 'route'>('idle');
   const [greetingIndex, setGreetingIndex] = useState(0);
+  const [showRouteSkeleton, setShowRouteSkeleton] = useState(false);
 
   const pathRef = useRef<SVGPathElement>(null);
   const textWrapRef = useRef<HTMLDivElement>(null);
   const isExitingRef = useRef(false);
   const timerRef = useRef<number | null>(null);
-  const pendingLiftRef = useRef(false);
+  const dropCompleteRef = useRef(false);
+  const routeArrivedRef = useRef(false);
+  const routeDropTweenRef = useRef<gsap.core.Tween | null>(null);
 
-  const runCurvedExit = useCallback((onDone?: () => void) => {
+  const runCurvedExit = useCallback((duration = 0.7, onDone?: () => void) => {
     if (isExitingRef.current) return;
     isExitingRef.current = true;
+    setShowRouteSkeleton(false);
 
     if (timerRef.current !== null) {
       window.clearTimeout(timerRef.current);
@@ -74,7 +83,7 @@ export function PreloaderCurtain() {
         {
           y: -26,
           opacity: 0,
-          duration: 0.24,
+          duration: 0.2,
           ease: 'power2.in',
         },
         0
@@ -85,7 +94,7 @@ export function PreloaderCurtain() {
       state,
       {
         edgeY: 0,
-        duration: 0.7,
+        duration,
         ease: 'power4.inOut',
         onUpdate: () => {
           const progress = 1 - state.edgeY / 1000;
@@ -93,7 +102,7 @@ export function PreloaderCurtain() {
           pathEl.setAttribute('d', buildCurtainPath(state.edgeY, arch));
         },
       },
-      0.04
+      0.02
     );
   }, []);
 
@@ -186,62 +195,82 @@ export function PreloaderCurtain() {
     };
   }, [mode, runCurvedExit]);
 
-  // Trigger curved SVG curtain when navigating between pages
+  // Start route navigation immediately while dropping the curved curtain + skeleton
   useEffect(() => {
     if (!routeCurtainHref) return;
 
     if (reducedMotion) {
       router.push(routeCurtainHref);
+      window.scrollTo({ top: 0, behavior: 'auto' });
       clearRouteCurtain();
       return;
     }
 
-    pendingLiftRef.current = false;
+    routeDropTweenRef.current?.kill();
+    isExitingRef.current = false;
+    dropCompleteRef.current = false;
+    routeArrivedRef.current = false;
+    setShowRouteSkeleton(false);
     setMode('route');
+
+    // Navigate immediately so network/chunk loading runs in parallel with the 220ms curtain drop
+    router.push(routeCurtainHref);
+    window.scrollTo({ top: 0, behavior: 'auto' });
 
     const raf = window.requestAnimationFrame(() => {
       const pathEl = pathRef.current;
       if (!pathEl) {
-        router.push(routeCurtainHref);
-        clearRouteCurtain();
-        setMode('idle');
+        dropCompleteRef.current = true;
         return;
       }
 
       const state = { edgeY: 0 };
-      gsap.to(state, {
+      routeDropTweenRef.current = gsap.to(state, {
         edgeY: 1000,
-        duration: 0.42,
+        duration: 0.22,
         ease: 'power3.inOut',
         onUpdate: () => {
           const progress = state.edgeY / 1000;
-          const arch = Math.sin(progress * Math.PI) * 160;
+          const arch = Math.sin(progress * Math.PI) * 140;
           pathEl.setAttribute('d', buildCurtainPath(state.edgeY, arch));
         },
         onComplete: () => {
-          pendingLiftRef.current = true;
-          router.push(routeCurtainHref);
-          window.scrollTo({ top: 0, behavior: 'auto' });
+          dropCompleteRef.current = true;
+          if (routeArrivedRef.current) {
+            runCurvedExit(0.42, () => clearRouteCurtain());
+          } else {
+            setShowRouteSkeleton(true);
+          }
         },
       });
     });
 
-    return () => window.cancelAnimationFrame(raf);
-  }, [clearRouteCurtain, reducedMotion, routeCurtainHref, router]);
+    // Safety fallback so a failed/cancelled transition never traps the curtain down
+    const safetyTimer = window.setTimeout(() => {
+      runCurvedExit(0.35, () => clearRouteCurtain());
+    }, 9000);
+
+    return () => {
+      window.cancelAnimationFrame(raf);
+      window.clearTimeout(safetyTimer);
+      routeDropTweenRef.current?.kill();
+    };
+  }, [clearRouteCurtain, reducedMotion, routeCurtainHref, router, runCurvedExit]);
 
   // Lift curtain once the target pathname finishes mounting
   useEffect(() => {
     if (
       mode === 'route' &&
-      pendingLiftRef.current &&
       routeCurtainHref &&
       pathname === routeCurtainHref
     ) {
-      pendingLiftRef.current = false;
-      const t = window.setTimeout(() => {
-        runCurvedExit(() => clearRouteCurtain());
-      }, 90);
-      return () => window.clearTimeout(t);
+      routeArrivedRef.current = true;
+      if (dropCompleteRef.current) {
+        const t = window.setTimeout(() => {
+          runCurvedExit(0.42, () => clearRouteCurtain());
+        }, 40);
+        return () => window.clearTimeout(t);
+      }
     }
   }, [clearRouteCurtain, mode, pathname, routeCurtainHref, runCurvedExit]);
 
@@ -263,8 +292,10 @@ export function PreloaderCurtain() {
           runCurvedExit();
         }
       }}
-      className={`fixed inset-0 z-[100] select-none ${
-        mode === 'preloader' ? 'pointer-events-auto cursor-pointer' : 'pointer-events-auto'
+      className={`fixed inset-0 select-none ${
+        mode === 'preloader'
+          ? 'z-[100] pointer-events-auto cursor-pointer'
+          : 'z-[35] pointer-events-auto overflow-hidden'
       }`}
     >
       <svg
@@ -278,6 +309,15 @@ export function PreloaderCurtain() {
           fill="var(--bg-obsidian)"
         />
       </svg>
+
+      {mode === 'route' && showRouteSkeleton && (
+        <div className="relative z-10 w-full h-full overflow-hidden">
+          <PageSkeleton
+            variant={getSkeletonVariant(routeCurtainHref)}
+            label={getRouteLabel(routeCurtainHref)}
+          />
+        </div>
+      )}
 
       {mode === 'preloader' && (
         <div

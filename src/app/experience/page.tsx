@@ -3,7 +3,7 @@ import React from 'react';
 import { getExperiences } from '@/lib/db';
 import { ExperienceSection } from '@/components/sections/ExperienceSection';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: 'Experience — Yash Sawant',
