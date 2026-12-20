@@ -45,10 +45,12 @@ const PROJECT_GALLERIES: Record<string, GallerySlide[]> = {
     { src: '/projects/cellular.jpg', caption: 'Cellular Segmentation — Visual Output' },
   ],
   taskflow: [
-    {
-      src: '/projects/taskflow.jpg',
-      caption: 'TaskFlow — Chronotype Priority & Voice Engine',
-    },
+    { src: '/projects/taskflow/01-splash.jpg', caption: 'TaskFlow — Intelligent Context & Time Flow' },
+    { src: '/projects/taskflow/02-today-ranked.jpg', caption: 'Today — AI-Ranked Context Queue & JARVIS' },
+    { src: '/projects/taskflow/03-add-task.jpg', caption: 'New Task — Context Mode, Effort & Energy' },
+    { src: '/projects/taskflow/04-deep-work-hub.jpg', caption: 'Deep Work Hub — Pomodoro & Task Focus' },
+    { src: '/projects/taskflow/05-calendar-schedule.jpg', caption: 'Calendar Schedule — Upcoming & Completed Log' },
+    { src: '/projects/taskflow/06-history-logbook.jpg', caption: 'History & Logbook — 7-Day Completion Velocity' },
   ],
   spectravision: [
     {
@@ -360,7 +362,11 @@ export function CaseStudyModal() {
                         <img
                           src={slide.src}
                           alt={slide.caption}
-                          className="w-full h-full object-cover block"
+                          className={`w-full h-full block ${
+                            activeProject.slug === 'taskflow'
+                              ? 'object-contain'
+                              : 'object-cover'
+                          }`}
                         />
                       </button>
                     );
