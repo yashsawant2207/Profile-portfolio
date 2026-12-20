@@ -11,6 +11,7 @@ import {
 } from '@/components/ui/PageSkeleton';
 
 const SESSION_KEY = 'yash_sawant_preloader_seen';
+const ROUTE_LOADING_SUSTAIN_MS = 1000;
 
 const GREETINGS: Array<{ text: string; durationMs: number }> = [
   { text: 'Hello', durationMs: 750 },
@@ -44,8 +45,10 @@ export function PreloaderCurtain() {
   const isExitingRef = useRef(false);
   const timerRef = useRef<number | null>(null);
   const dropCompleteRef = useRef(false);
+  const minHoldElapsedRef = useRef(false);
   const routeArrivedRef = useRef(false);
   const routeDropTweenRef = useRef<gsap.core.Tween | null>(null);
+  const minHoldTimerRef = useRef<number | null>(null);
 
   const runCurvedExit = useCallback((duration = 0.7, onDone?: () => void) => {
     if (isExitingRef.current) return;
@@ -207,8 +210,13 @@ export function PreloaderCurtain() {
     }
 
     routeDropTweenRef.current?.kill();
+    if (minHoldTimerRef.current !== null) {
+      window.clearTimeout(minHoldTimerRef.current);
+      minHoldTimerRef.current = null;
+    }
     isExitingRef.current = false;
     dropCompleteRef.current = false;
+    minHoldElapsedRef.current = false;
     routeArrivedRef.current = false;
     setShowRouteSkeleton(false);
     setMode('route');
@@ -217,10 +225,22 @@ export function PreloaderCurtain() {
     router.push(routeCurtainHref);
     window.scrollTo({ top: 0, behavior: 'auto' });
 
+    const beginSkeletonSustain = () => {
+      dropCompleteRef.current = true;
+      setShowRouteSkeleton(true);
+      minHoldTimerRef.current = window.setTimeout(() => {
+        minHoldTimerRef.current = null;
+        minHoldElapsedRef.current = true;
+        if (routeArrivedRef.current) {
+          runCurvedExit(0.42, () => clearRouteCurtain());
+        }
+      }, ROUTE_LOADING_SUSTAIN_MS);
+    };
+
     const raf = window.requestAnimationFrame(() => {
       const pathEl = pathRef.current;
       if (!pathEl) {
-        dropCompleteRef.current = true;
+        beginSkeletonSustain();
         return;
       }
 
@@ -234,14 +254,7 @@ export function PreloaderCurtain() {
           const arch = Math.sin(progress * Math.PI) * 140;
           pathEl.setAttribute('d', buildCurtainPath(state.edgeY, arch));
         },
-        onComplete: () => {
-          dropCompleteRef.current = true;
-          if (routeArrivedRef.current) {
-            runCurvedExit(0.42, () => clearRouteCurtain());
-          } else {
-            setShowRouteSkeleton(true);
-          }
-        },
+        onComplete: beginSkeletonSustain,
       });
     });
 
@@ -253,11 +266,15 @@ export function PreloaderCurtain() {
     return () => {
       window.cancelAnimationFrame(raf);
       window.clearTimeout(safetyTimer);
+      if (minHoldTimerRef.current !== null) {
+        window.clearTimeout(minHoldTimerRef.current);
+        minHoldTimerRef.current = null;
+      }
       routeDropTweenRef.current?.kill();
     };
   }, [clearRouteCurtain, reducedMotion, routeCurtainHref, router, runCurvedExit]);
 
-  // Lift curtain once the target pathname finishes mounting
+  // Lift curtain once the target pathname finishes mounting AND the 1s skeleton hold elapsed
   useEffect(() => {
     if (
       mode === 'route' &&
@@ -265,11 +282,8 @@ export function PreloaderCurtain() {
       pathname === routeCurtainHref
     ) {
       routeArrivedRef.current = true;
-      if (dropCompleteRef.current) {
-        const t = window.setTimeout(() => {
-          runCurvedExit(0.42, () => clearRouteCurtain());
-        }, 40);
-        return () => window.clearTimeout(t);
+      if (dropCompleteRef.current && minHoldElapsedRef.current) {
+        runCurvedExit(0.42, () => clearRouteCurtain());
       }
     }
   }, [clearRouteCurtain, mode, pathname, routeCurtainHref, runCurvedExit]);
