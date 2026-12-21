@@ -5,7 +5,7 @@ import { EducationCapabilitiesSection } from '@/components/sections/EducationCap
 export const metadata: Metadata = {
   title: 'Education — Yash Sawant',
   description:
-    'Academic background at Vidyalankar Institute of Technology (B.Tech IT, CGPA 9.14/10), IIT Bombay SAR and MathWorks certifications, and technical capabilities.',
+    'Academic background at Vidyalankar Institute of Technology (B.Tech IT, CGPA 9.20/10), IIT Bombay SAR and MathWorks certifications, and technical capabilities.',
 };
 
 export default function EducationPage() {

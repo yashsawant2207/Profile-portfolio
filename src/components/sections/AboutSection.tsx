@@ -72,7 +72,7 @@ export function AboutSection() {
                   Degree
                 </dt>
                 <dd className="font-sans text-[14px] font-medium text-ink-dark text-right">
-                  B.Tech IT · VIT Mumbai (CGPA 9.14/10)
+                  B.Tech IT · VIT Mumbai (CGPA 9.20/10)
                 </dd>
               </div>
               <div className="py-4 flex items-baseline justify-between gap-4">

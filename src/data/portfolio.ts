@@ -96,7 +96,7 @@ export const HERO_DATA = {
   meta: [
     'MUMBAI, IN',
     'B.TECH IT (AI/ML · DATA SCIENCE · ROBOTICS)',
-    'CGPA 9.14/10',
+    'CGPA 9.20/10',
   ],
   coordinates: '19.0760° N, 72.8777° E',
 } as const;
@@ -282,7 +282,7 @@ export const EDUCATION_DATA = {
   institution: 'Vidyalankar Institute of Technology, Mumbai',
   degree: 'B.Tech in Information Technology',
   timeframe: 'Jun 2023 – May 2027',
-  cgpa: 'CGPA 9.14/10',
+  cgpa: 'CGPA 9.20/10',
   tracks: 'Specialization: AI/ML · Honours: Data Science · Minor: Robotics',
   priorSchooling: [
     'Maharashtra State Board (HSC) — 74.83%',
@@ -331,12 +331,12 @@ export const ACHIEVEMENTS_DATA: AchievementItem[] = [
   },
   {
     id: 'ach-cgpa',
-    title: 'Academic Standing — CGPA 9.14 / 10',
+    title: 'Academic Standing — CGPA 9.20 / 10',
     context: 'Vidyalankar Institute of Technology, Mumbai',
     timeframe: 'Jun 2023 – May 2027',
     category: 'academic',
     summary:
-      'Maintaining a 9.14 / 10 CGPA across B.Tech Information Technology with Specialization Track in AI/ML, Honours in Data Science, and a Minor in Robotics (SSC: 91.60%, HSC: 74.83%).',
+      'Maintaining a 9.20 / 10 CGPA across B.Tech Information Technology with Specialization Track in AI/ML, Honours in Data Science, and a Minor in Robotics (SSC: 91.60%, HSC: 74.83%).',
   },
   {
     id: 'ach-hackathons',

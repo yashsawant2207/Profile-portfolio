@@ -272,7 +272,7 @@ export function AchievementsSection() {
               Academic Standing
             </p>
             <h3 className="font-display font-semibold text-xl text-ink-primary">
-              CGPA 9.14 / 10 · VIT Mumbai
+              CGPA 9.20 / 10 · VIT Mumbai
             </h3>
             <p className="font-sans text-[14px] leading-[1.65] text-ink-secondary mt-2">
               {cgpa?.summary}
